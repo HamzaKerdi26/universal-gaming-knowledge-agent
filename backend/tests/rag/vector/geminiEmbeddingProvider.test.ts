@@ -1,5 +1,6 @@
 import { GeminiEmbeddingProvider } from "../../../src/services/ai/geminiEmbeddingProvider";
 import { EmbeddingProviderError } from "../../../src/services/ai/embeddingProvider";
+import { logger } from "../../../src/utils/logger";
 
 const mockEmbedContent = jest.fn();
 
@@ -16,6 +17,11 @@ function makeVector(length: number, seed: number): number[] {
 describe("GeminiEmbeddingProvider", () => {
   beforeEach(() => {
     mockEmbedContent.mockReset();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
   });
 
   it("returns a vector of the configured length for a single text", async () => {
@@ -81,14 +87,83 @@ describe("GeminiEmbeddingProvider", () => {
 
   it("throws a safe EmbeddingProviderError when the SDK call rejects", async () => {
     mockEmbedContent.mockRejectedValue(new Error("upstream 500, key=SECRET123"));
+    const warningSpy = jest.spyOn(logger, "warn").mockImplementation(() => undefined);
 
     const provider = new GeminiEmbeddingProvider("fake-key", "gemini-embedding-001", 768);
-
-    await expect(provider.embedText("hello")).rejects.toMatchObject({ statusCode: 502 });
-
-    await provider.embedText("hello").catch((err: EmbeddingProviderError) => {
-      expect(err.message).not.toMatch(/SECRET123/);
+    await expect(provider.embedText("private-embedding-text")).rejects.toMatchObject({
+      statusCode: 502,
+      message: "The embedding provider is currently unavailable. Please try again shortly.",
     });
+    const logOutput = JSON.stringify(warningSpy.mock.calls);
+    expect(logOutput).not.toContain("SECRET123");
+    expect(logOutput).not.toContain("private-embedding-text");
+  });
+
+  it("records successful embedding timing without logging text or vectors", async () => {
+    mockEmbedContent.mockResolvedValue({ embeddings: [{ values: makeVector(768, 1) }] });
+    const infoSpy = jest.spyOn(logger, "info").mockImplementation(() => undefined);
+    const provider = new GeminiEmbeddingProvider("fake-key", "gemini-embedding-001", 768);
+
+    await provider.embedText("private-embedding-text", "RETRIEVAL_QUERY");
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "embedding",
+        durationMs: expect.any(Number),
+        success: true,
+      })
+    );
+    const logOutput = JSON.stringify(infoSpy.mock.calls);
+    expect(logOutput).not.toContain("private-embedding-text");
+    expect(logOutput).not.toContain("0.001");
+  });
+
+  it("maps the application timeout to 504 and records a failed embedding stage", async () => {
+    jest.useFakeTimers();
+    mockEmbedContent.mockImplementation(() => new Promise(() => {}));
+    const warningSpy = jest.spyOn(logger, "warn").mockImplementation(() => undefined);
+    const provider = new GeminiEmbeddingProvider("fake-key", "gemini-embedding-001", 768);
+    const result = provider.embedText("private-embedding-text");
+    const rejection = expect(result).rejects.toMatchObject({ statusCode: 504 });
+
+    await jest.advanceTimersByTimeAsync(30_000);
+    await rejection;
+
+    expect(warningSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "embedding",
+        durationMs: expect.any(Number),
+        success: false,
+      })
+    );
+    const logOutput = JSON.stringify(warningSpy.mock.calls);
+    expect(logOutput).not.toContain("private-embedding-text");
+  });
+
+  it("cancels embedding SDK work when the caller disconnects", async () => {
+    const parent = new AbortController();
+    const reason = new Error("client disconnected");
+    mockEmbedContent.mockImplementation((request) =>
+      new Promise((_resolve, reject) => {
+        request.config.abortSignal.addEventListener(
+          "abort",
+          () => reject(request.config.abortSignal.reason),
+          { once: true }
+        );
+      })
+    );
+    const provider = new GeminiEmbeddingProvider("fake-key", "gemini-embedding-001", 768);
+    const result = provider.embedText(
+      "private-embedding-text",
+      "RETRIEVAL_QUERY",
+      parent.signal
+    );
+    parent.abort(reason);
+
+    await expect(result).rejects.toBe(reason);
+    expect(mockEmbedContent.mock.calls[0][0].config.abortSignal.aborted).toBe(true);
   });
 
   it("validates the returned vector dimensions match the configured size", async () => {

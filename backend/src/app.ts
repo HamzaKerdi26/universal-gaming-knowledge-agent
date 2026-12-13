@@ -13,6 +13,10 @@ export function createApp(): Application {
   const app = express();
   const allowedOrigins = new Set(env.cors.allowedOrigins);
 
+  if (env.isProduction) {
+    app.set("trust proxy", "127.0.0.1");
+  }
+
   app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
   app.use((req, res, next) => {
     if (req.originalUrl.startsWith("/api/docs")) {
@@ -33,7 +37,7 @@ export function createApp(): Application {
     origin: (origin, callback) => {
       callback(null, !origin || allowedOrigins.has(origin));
     },
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "Idempotency-Key"],
     methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   }));
   app.use(express.json());

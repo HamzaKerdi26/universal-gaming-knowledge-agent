@@ -38,7 +38,11 @@ export function GamesListPage() {
   return (
     <div className="page">
       <div className="page-header">
-        <h1>Games</h1>
+        <div>
+          <p className="eyebrow">THE CATALOG</p>
+          <h1>Game library</h1>
+          <p className="page-intro">Browse the games currently in your atlas.</p>
+        </div>
         <Link to="/games/new" className="btn btn-primary">
           + Add Game
         </Link>

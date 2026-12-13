@@ -1,10 +1,10 @@
-const mockFindBySlug = jest.fn();
-const mockFindByTitle = jest.fn();
+const mockFindBySlugForMcp = jest.fn();
+const mockFindByTitleForMcp = jest.fn();
 
 jest.mock("../../../src/repositories/game.repository", () => ({
   gameRepository: {
-    findBySlug: (...args: unknown[]) => mockFindBySlug(...args),
-    findByTitle: (...args: unknown[]) => mockFindByTitle(...args),
+    findBySlugForMcp: (...args: unknown[]) => mockFindBySlugForMcp(...args),
+    findByTitleForMcp: (...args: unknown[]) => mockFindByTitleForMcp(...args),
   },
 }));
 
@@ -48,28 +48,37 @@ describe("getGameInfoTool", () => {
     expect(result.success).toBe(true);
   });
 
-  it("looks up by slug via gameRepository.findBySlug when a slug is given", async () => {
-    mockFindBySlug.mockResolvedValue(sampleGame);
+  it("looks up by slug using the bounded MCP repository method", async () => {
+    mockFindBySlugForMcp.mockResolvedValue(sampleGame);
 
     const result = await getGameInfoTool.execute({ slug: "elden-ring" });
 
-    expect(mockFindBySlug).toHaveBeenCalledWith("elden-ring");
-    expect(mockFindByTitle).not.toHaveBeenCalled();
+    expect(mockFindBySlugForMcp).toHaveBeenCalledWith("elden-ring");
+    expect(mockFindByTitleForMcp).not.toHaveBeenCalled();
     expect(result.success).toBe(true);
   });
 
-  it("looks up by title via gameRepository.findByTitle when only a title is given", async () => {
-    mockFindByTitle.mockResolvedValue(sampleGame);
+  it("looks up by title using the bounded MCP repository method", async () => {
+    mockFindByTitleForMcp.mockResolvedValue(sampleGame);
 
     const result = await getGameInfoTool.execute({ title: "Elden Ring" });
 
-    expect(mockFindByTitle).toHaveBeenCalledWith("Elden Ring");
-    expect(mockFindBySlug).not.toHaveBeenCalled();
+    expect(mockFindByTitleForMcp).toHaveBeenCalledWith("Elden Ring");
+    expect(mockFindBySlugForMcp).not.toHaveBeenCalled();
     expect(result.success).toBe(true);
   });
 
+  it("propagates cancellation to the bounded MCP lookup", async () => {
+    const signal = new AbortController().signal;
+    mockFindByTitleForMcp.mockResolvedValue(sampleGame);
+
+    await getGameInfoTool.execute({ title: "Elden Ring" }, signal);
+
+    expect(mockFindByTitleForMcp).toHaveBeenCalledWith("Elden Ring", signal);
+  });
+
   it("returns structured data matching the found game, without inventing fields", async () => {
-    mockFindByTitle.mockResolvedValue(sampleGame);
+    mockFindByTitleForMcp.mockResolvedValue(sampleGame);
 
     const result = await getGameInfoTool.execute({ title: "Elden Ring" });
 
@@ -85,7 +94,7 @@ describe("getGameInfoTool", () => {
   });
 
   it("handles game-not-found cleanly (no throw, structured failure)", async () => {
-    mockFindByTitle.mockResolvedValue(null);
+    mockFindByTitleForMcp.mockResolvedValue(null);
 
     const result = await getGameInfoTool.execute({ title: "Some Unknown Game" });
 

@@ -65,7 +65,9 @@ describe("Data Source API", () => {
         fetchRecord: async () => null,
       });
 
-      const res = await request(app).get("/api/sources/fake-source/search?q=elden+ring");
+      const res = await request(app)
+        .get("/api/sources/fake-source/search?q=elden+ring")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
@@ -83,7 +85,9 @@ describe("Data Source API", () => {
         fetchRecord: async () => null,
       });
 
-      const res = await request(app).get("/api/sources/trim-source/search?q=%20elden%20ring%20");
+      const res = await request(app)
+        .get("/api/sources/trim-source/search?q=%20elden%20ring%20")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(200);
       expect(search).toHaveBeenCalledWith("elden ring");
@@ -91,7 +95,9 @@ describe("Data Source API", () => {
     });
 
     it("returns 400 when q is missing", async () => {
-      const res = await request(app).get("/api/sources/fake-source/search");
+      const res = await request(app)
+        .get("/api/sources/fake-source/search")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(400);
       expect(res.body.success).toBe(false);
@@ -99,13 +105,17 @@ describe("Data Source API", () => {
     });
 
     it("returns 400 when q is empty", async () => {
-      const res = await request(app).get("/api/sources/fake-source/search?q=");
+      const res = await request(app)
+        .get("/api/sources/fake-source/search?q=")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(400);
     });
 
     it("returns 404 for an unknown source", async () => {
-      const res = await request(app).get("/api/sources/does-not-exist/search?q=test");
+      const res = await request(app)
+        .get("/api/sources/does-not-exist/search?q=test")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(404);
       expect(res.body.success).toBe(false);
@@ -121,7 +131,9 @@ describe("Data Source API", () => {
         fetchRecord: async () => null,
       });
 
-      const res = await request(app).get("/api/sources/flaky-source/search?q=test");
+      const res = await request(app)
+        .get("/api/sources/flaky-source/search?q=test")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(500);
       expect(res.body.success).toBe(false);

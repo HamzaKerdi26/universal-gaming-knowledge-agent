@@ -1,0 +1,18 @@
+# Template only: replace both path placeholders with absolute durable directories.
+# Replace the matching placeholders in qdrant.service.template with these
+# exact absolute paths.
+storage:
+  storage_path: __QDRANT_STORAGE_PATH__
+  snapshots_path: __QDRANT_SNAPSHOTS_PATH__
+
+service:
+  # Qdrant 1.19 uses this host for both HTTP and gRPC listeners.
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: 6334
+
+  # HTTP + API-key traffic on loopback is unencrypted. This is an accepted
+  # host-local trust-boundary tradeoff for a dedicated VM; never expose Qdrant publicly.
+  # Enable authentication with a non-empty QDRANT__SERVICE__API_KEY from the
+  # protected EnvironmentFile; use the same key as the backend's QDRANT_API_KEY.
+  # The backend writes vectors, so a read-only key cannot be used for it.

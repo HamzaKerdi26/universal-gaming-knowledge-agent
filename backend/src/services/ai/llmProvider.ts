@@ -26,13 +26,20 @@ export interface GenerateReplyResult {
   model: string;
 }
 
+export type ReplyChunkHandler = (chunk: string) => void | Promise<void>;
+
 // Any concrete LLM provider (Gemini, and later others) implements this.
 // The rest of the app (service/controller) only ever depends on this
 // interface, never on a specific SDK, so swapping providers or models
 // later doesn't require touching the chat service or controller.
 export interface LLMProvider {
   readonly name: string;
-  generateReply(input: GenerateReplyInput): Promise<GenerateReplyResult>;
+  generateReply(input: GenerateReplyInput, signal?: AbortSignal): Promise<GenerateReplyResult>;
+  generateReplyStream?(
+    input: GenerateReplyInput,
+    onChunk: ReplyChunkHandler,
+    signal?: AbortSignal
+  ): Promise<GenerateReplyResult>;
 }
 
 // Extends the project's existing AppError so it flows through the same

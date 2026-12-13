@@ -21,7 +21,9 @@ export const mcpToolCapability: Capability = {
       return { capability: "mcp-tools", succeeded: true };
     }
 
-    const result = await mcpRegistry.execute(invocation.tool, invocation.input);
+    const result = input.signal
+      ? await mcpRegistry.execute(invocation.tool, invocation.input, input.signal)
+      : await mcpRegistry.execute(invocation.tool, invocation.input);
 
     logger.info("MCP tool executed", {
       tool: invocation.tool,
@@ -34,13 +36,19 @@ export const mcpToolCapability: Capability = {
       // contributes no context from this capability and still calls the
       // LLM. The failure reason is logged above, not surfaced to the
       // end user or the LLM prompt.
-      return { capability: "mcp-tools", succeeded: false, error: result.error };
+      return {
+        capability: "mcp-tools",
+        succeeded: false,
+        error: result.error,
+        tool: { name: invocation.tool, succeeded: false },
+      };
     }
 
     return {
       capability: "mcp-tools",
       succeeded: true,
       context: formatToolResult(invocation.tool, result.data),
+      tool: { name: invocation.tool, succeeded: true },
     };
   },
 };

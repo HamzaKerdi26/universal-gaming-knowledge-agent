@@ -1,0 +1,231 @@
+{
+  "schema_version": "uga.rag-evaluation-schema-catalog/v1",
+  "description": "Field contract and workflow constraints for the versioned evaluation dataset. Documentation templates are not data records.",
+  "allowed_values": {
+    "query_answerability": ["answerable", "partially_answerable", "not_answerable", "ambiguous"],
+    "passage_relevance": ["Relevant", "Partially relevant", "Irrelevant", "Unknown / insufficient evidence"],
+    "game_match": ["match", "mismatch", "not_applicable", "unknown"],
+    "evidence_sufficiency": ["sufficient", "partial", "insufficient", "not_assessed"],
+    "text_version": ["original", "paraphrase", "corrected_candidate"],
+    "split": ["development", "held_out", "unassigned"],
+    "scenario_kind": ["hard_negative", "mixed_relevance"],
+    "reviewer_decision_status": ["unassigned", "in_progress", "submitted"],
+    "review_workflow": ["formal_independent", "provisional_single_reviewer"],
+    "annotation_case_lifecycle": ["unassigned", "in_progress", "submitted", "needs_adjudication", "adjudicated", "approved"],
+    "retrieval_query_outcome": ["success_with_results", "success_no_results", "failure"]
+  },
+  "authoritative_query_metadata": {
+    "file": "queries.json",
+    "fields": ["query_text", "query_kind", "text_version", "query_group_id", "parent_query_id", "expected_game"],
+    "rule": "Reviewer decisions never overwrite these fields. Raise an append-only metadata dispute; if approved, add a new query revision instead of silently editing the existing query."
+  },
+  "reviewer_decision_semantics": {
+    "decision_scope": ["query", "query_passage"],
+    "review_workflow_rule": "Every reviewer decision declares formal_independent or provisional_single_reviewer. Provisional single-reviewer decisions are exploratory only, never independently approved ground truth, and cannot support adjudication or approval. A target may have at most one provisional decision.",
+    "individual_labels": ["query_answerability", "passage_relevance", "actual_passage_game", "game_match", "evidence_sufficiency"],
+    "target_by_scope": {
+      "query": "Use query_id directly and omit annotation_id. This decision covers query_answerability only.",
+      "query_passage": "Use annotation_id to reference an existing candidate and omit query_id. This decision covers passage_relevance, game_match, and evidence_sufficiency."
+    },
+    "query_answerability_rule": "Query-scope judgments are keyed by the existing query_id and are independent of all query-passage candidate IDs.",
+    "actual_passage_game_rule": "Leave null unless passage-game metadata is disputed; when non-null, reference the separate metadata-dispute record.",
+    "expected_game_rule": "Never store or modify expected_game in a reviewer decision; read it from the authoritative query record."
+  },
+  "record_contracts": {
+    "corpus_snapshot.json": ["schema_version", "snapshot_id", "normalization", "chunking", "qdrant", "source_documents"],
+    "source-documents.json documents[]": ["schema_version", "corpus_snapshot_id", "document_id", "source_path", "source_file_size_bytes", "source_file_sha256", "game_slug", "category", "extracted_title", "expected_chunk_ids", "normalized_document_sha256"],
+    "chunks.jsonl": ["schema_version", "corpus_snapshot_id", "document_id", "chunk_id", "chunk_id_type", "qdrant_point_id", "source_path", "chunk_index", "chunk_count", "whitespace_token_count", "chunk_sha256", "text"],
+    "queries.json queries[]": ["schema_version", "query_id", "query_group_id", "parent_query_id", "query_kind", "text_version", "query_text", "expected_game", "seed_expectation", "split"],
+    "scenarios.json scenarios[]": ["schema_version", "scenario_id", "parent_query_id", "query_group_id", "scenario_kind", "expected_document_chunk_candidates", "explanation", "status"],
+    "corpus-relevance/annotation-candidates.jsonl": ["schema_version", "annotation_id", "query_id", "query_group_id", "corpus_snapshot_id", "document_id", "chunk_id", "expected_game", "actual_passage_game", "seed_expectation", "split", "human_approval_status"],
+    "corpus-relevance/reviewer-decisions.jsonl": ["schema_version", "decision_id", "reviewer_id", "annotation_timestamp", "decision_status", "decision_scope", "review_workflow", "individual_labels", "explanation"],
+    "corpus-relevance/metadata-disputes.jsonl": ["schema_version", "dispute_id", "target_type", "target_id", "field", "current_authoritative_value", "proposed_value", "raised_by_reviewer_id", "status", "explanation"],
+    "corpus-relevance/adjudications.jsonl": ["schema_version", "adjudication_id", "source_decision_ids", "adjudicator_id", "adjudication_timestamp", "final_labels", "rationale", "status"],
+    "corpus-relevance/approvals.jsonl": ["schema_version", "approval_id", "approved_decision_ids", "adjudication_id", "approver_id", "approver_role", "approved_at", "rationale", "approval_status"],
+    "retrieval-evaluation/retrieval-runs.jsonl": ["schema_version", "retrieval_run_id", "corpus_snapshot_id", "started_at", "retrieval_configuration"],
+    "retrieval-evaluation/query-outcomes.jsonl": ["schema_version", "query_outcome_id", "retrieval_run_id", "corpus_snapshot_id", "query_id", "outcome", "result_count", "failure"],
+    "retrieval-evaluation/retrieval-results.jsonl": ["schema_version", "retrieval_result_id", "retrieval_run_id", "corpus_snapshot_id", "query_id", "rank", "document_id", "chunk_id", "raw_score", "approved_annotation_id"]
+  },
+  "scope_dependent_review_targets": {
+    "reviewer-decisions.jsonl": {
+      "query": {"required": ["query_id"], "forbidden": ["annotation_id"]},
+      "query_passage": {"required": ["annotation_id"], "forbidden": ["query_id"]}
+    },
+    "adjudications.jsonl": {
+      "query": {"required": ["query_id"], "forbidden": ["annotation_id"]},
+      "query_passage": {"required": ["annotation_id"], "forbidden": ["query_id"]},
+      "rule": "The target and scope are inferred from the exclusive target field and must match every referenced submitted decision."
+    },
+    "approvals.jsonl": {
+      "query": {"required": ["query_id"], "forbidden": ["annotation_id"]},
+      "query_passage": {"required": ["annotation_id"], "forbidden": ["query_id"]},
+      "rule": "The target and scope must match every referenced submitted decision and any adjudication."
+    }
+  },
+  "reviewer_lifecycle_and_approval": {
+    "individual_decision_states": {
+      "unassigned": "No reviewer is assigned and no human judgment exists.",
+      "in_progress": "An assigned reviewer is working; the decision is incomplete.",
+      "submitted": "A complete, immutable individual decision is awaiting comparison; submission is not approval."
+    },
+    "annotation_case_states": {
+      "needs_adjudication": "Independent submitted decisions disagree or a metadata dispute affects the label.",
+      "adjudicated": "An adjudicator records the resolution and references all original decisions.",
+      "approved": "A designated annotation lead/dataset owner authorizes final ground truth in a traceable approval record."
+    },
+    "minimum_independent_submitted_decisions": 2,
+    "independence_rule": "Formal approval requires at least two formal_independent decisions with distinct reviewer IDs, submitted independently for the same target and decision scope.",
+    "provisional_single_reviewer_rule": "A provisional_single_reviewer decision is for exploratory use only. It does not count toward the formal minimum, cannot be adjudicated or approved, and must not be relabeled as formal.",
+    "disagreement_rule": "Any disagreement requires completed adjudication before approval.",
+    "approval_rule": "No automatic transition from submitted to approved. Approval records must identify the same exclusive query_id or annotation_id target, approver, role, timestamp, rationale, and source decisions; adjudication ID is required when the case disagreed.",
+    "seed_separation_rule": "Seed expectations are never copied into reviewer-decision, adjudication, or approval files."
+  },
+  "relevance_and_sufficiency_rule": "Passage relevance Unknown / insufficient evidence means the relationship cannot be judged reliably (for example, an ambiguous query). Evidence sufficiency insufficient means the passage is assessable but does not provide enough answer evidence. They are separate fields and are not automatically mapped to each other.",
+  "retrieval_record_rules": {
+    "creation": "Only actual retrieval executions may produce retrieval-run, query-outcome, or retrieval-result records. All three JSONL files are currently empty.",
+    "query_outcomes_are_per_query": true,
+    "success_with_results": "Requires result_count > 0 and matching result records for that run and query.",
+    "success_no_results": "Requires result_count = 0 and no result records for that run and query.",
+    "failure": "Requires failure details and is distinct from a successful no-result outcome; do not record successful results for the failed query attempt.",
+    "result_fields": "Each verified result includes query ID, corpus snapshot ID, retrieval run ID, rank, document ID, chunk ID, raw score, and optional approved corpus annotation ID.",
+    "score_rule": "Store the raw retrieval score as observed. Do not treat it as a relevance label or choose a threshold here."
+  },
+  "retrieval_json_schemas": {
+    "retrieval_run": {
+      "type": "object",
+      "required": ["schema_version", "retrieval_run_id", "corpus_snapshot_id", "started_at", "retrieval_configuration"],
+      "properties": {
+        "schema_version": {"const": "uga.rag-retrieval-run/v1"},
+        "retrieval_run_id": {"type": "string", "minLength": 1},
+        "corpus_snapshot_id": {"type": "string", "minLength": 1},
+        "started_at": {"type": "string", "format": "date-time"},
+        "retrieval_configuration": {
+          "type": "object",
+          "required": ["embedding_model", "embedding_task_type", "distance_metric", "limit"],
+          "properties": {
+            "embedding_model": {"type": "string"},
+            "embedding_task_type": {"type": "string"},
+            "distance_metric": {"type": "string"},
+            "limit": {"type": "integer", "minimum": 1},
+            "filters": {"type": ["object", "null"]}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "query_outcome": {
+      "type": "object",
+      "required": ["schema_version", "query_outcome_id", "retrieval_run_id", "corpus_snapshot_id", "query_id", "outcome", "result_count", "failure"],
+      "properties": {
+        "schema_version": {"const": "uga.rag-query-outcome/v1"},
+        "query_outcome_id": {"type": "string", "minLength": 1},
+        "retrieval_run_id": {"type": "string", "minLength": 1},
+        "corpus_snapshot_id": {"type": "string", "minLength": 1},
+        "query_id": {"type": "string", "minLength": 1},
+        "outcome": {"enum": ["success_with_results", "success_no_results", "failure"]},
+        "result_count": {"type": ["integer", "null"], "minimum": 0},
+        "failure": {
+          "type": ["object", "null"],
+          "properties": {
+            "code": {"type": "string", "minLength": 1},
+            "message": {"type": "string", "minLength": 1}
+          },
+          "required": ["code", "message"],
+          "additionalProperties": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"outcome": {"const": "success_with_results"}}},
+          "then": {"properties": {"result_count": {"type": "integer", "minimum": 1}, "failure": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"outcome": {"const": "success_no_results"}}},
+          "then": {"properties": {"result_count": {"const": 0}, "failure": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"outcome": {"const": "failure"}}},
+          "then": {"properties": {"result_count": {"type": "null"}, "failure": {"type": "object"}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "retrieval_result": {
+      "type": "object",
+      "required": ["schema_version", "retrieval_result_id", "retrieval_run_id", "corpus_snapshot_id", "query_id", "rank", "document_id", "chunk_id", "raw_score", "approved_annotation_id"],
+      "properties": {
+        "schema_version": {"const": "uga.rag-retrieval-result/v1"},
+        "retrieval_result_id": {"type": "string", "minLength": 1},
+        "retrieval_run_id": {"type": "string", "minLength": 1},
+        "corpus_snapshot_id": {"type": "string", "minLength": 1},
+        "query_id": {"type": "string", "minLength": 1},
+        "rank": {"type": "integer", "minimum": 1},
+        "document_id": {"type": "string", "minLength": 1},
+        "chunk_id": {"type": "string", "minLength": 1},
+        "raw_score": {"type": "number"},
+        "approved_annotation_id": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "documentation_only_templates": [
+    {
+      "record_type": "query_outcome",
+      "not_a_data_record": true,
+      "template": {
+        "query_id": "<existing-query-id>",
+        "query_outcome_id": "<unique-outcome-id>",
+        "corpus_snapshot_id": "<verified-snapshot-id>",
+        "retrieval_run_id": "<actual-run-id>",
+        "outcome": "success_with_results",
+        "result_count": "<positive integer after execution>",
+        "failure": null
+      }
+    },
+    {
+      "record_type": "query_outcome",
+      "not_a_data_record": true,
+      "template": {
+        "query_id": "<existing-query-id>",
+        "query_outcome_id": "<unique-outcome-id>",
+        "corpus_snapshot_id": "<verified-snapshot-id>",
+        "retrieval_run_id": "<actual-run-id>",
+        "outcome": "success_no_results",
+        "result_count": 0,
+        "failure": null
+      }
+    },
+    {
+      "record_type": "query_outcome",
+      "not_a_data_record": true,
+      "template": {
+        "query_id": "<existing-query-id>",
+        "query_outcome_id": "<unique-outcome-id>",
+        "corpus_snapshot_id": "<verified-snapshot-id>",
+        "retrieval_run_id": "<actual-run-id>",
+        "outcome": "failure",
+        "result_count": null,
+        "failure": {
+          "code": "<safe-error-code>",
+          "message": "<redacted non-secret diagnostic>"
+        }
+      }
+    },
+    {
+      "record_type": "retrieval_result",
+      "not_a_data_record": true,
+      "template": {
+        "query_id": "<existing-query-id>",
+        "retrieval_result_id": "<unique-result-id>",
+        "corpus_snapshot_id": "<verified-snapshot-id>",
+        "retrieval_run_id": "<actual-run-id>",
+        "rank": "<positive integer>",
+        "document_id": "<verified-document-id>",
+        "chunk_id": "<verified-local-chunk-id>",
+        "raw_score": "<actual finite raw score>",
+        "approved_annotation_id": null
+      }
+    }
+  ]
+}

@@ -108,6 +108,7 @@ describe("mcpToolCapability", () => {
     expect(result.context).toContain("title: Elden Ring");
     expect(result.context).toContain("developer: FromSoftware");
     expect(result.context).not.toContain("publisher"); // null fields are skipped
+    expect(result.tool).toEqual({ name: "get_game_info", succeeded: true });
   });
 
   it("returns a controlled failure (succeeded: false) when the tool result is unsuccessful, without throwing", async () => {
@@ -125,5 +126,6 @@ describe("mcpToolCapability", () => {
     expect(result.succeeded).toBe(false);
     expect(result.context).toBeUndefined();
     expect(result.error).toContain("Some Unknown Game");
+    expect(result.tool).toEqual({ name: "get_game_info", succeeded: false });
   });
 });

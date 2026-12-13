@@ -24,6 +24,18 @@ export const gameRepository = {
     });
   },
 
+  findBySlugForMcp(slug: string, signal?: AbortSignal): Promise<Game | null> {
+    return findForMcp((transaction) =>
+      transaction.game.findUnique({ where: { slug } }), signal);
+  },
+
+  findByTitleForMcp(title: string, signal?: AbortSignal): Promise<Game | null> {
+    return findForMcp((transaction) =>
+      transaction.game.findFirst({
+        where: { title: { equals: title, mode: "insensitive" } },
+      }), signal);
+  },
+
   create(data: Prisma.GameCreateInput): Promise<Game> {
     return prisma.game.create({ data });
   },
@@ -36,3 +48,25 @@ export const gameRepository = {
     return prisma.game.delete({ where: { id } });
   },
 };
+
+async function findForMcp(
+  query: (transaction: Prisma.TransactionClient) => Promise<Game | null>,
+  signal?: AbortSignal
+): Promise<Game | null> {
+  if (signal?.aborted) {
+    throw signal.reason ?? new Error("Request aborted");
+  }
+
+  return prisma.$transaction(async (transaction) => {
+    await transaction.$executeRaw`SET LOCAL statement_timeout = '5000ms'`;
+    if (signal?.aborted) {
+      throw signal.reason ?? new Error("Request aborted");
+    }
+
+    const game = await query(transaction);
+    if (signal?.aborted) {
+      throw signal.reason ?? new Error("Request aborted");
+    }
+    return game;
+  }, { maxWait: 1_000, timeout: 7_000 });
+}

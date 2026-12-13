@@ -56,6 +56,12 @@ function authenticatedChatRequest() {
   return request(app).post("/api/chat").set("Authorization", `Bearer ${authToken}`);
 }
 
+function authenticatedStreamingChatRequest() {
+  return request(app)
+    .post("/api/chat/stream")
+    .set("Authorization", `Bearer ${authToken}`);
+}
+
 // A fake provider so these tests never make a real Gemini API call.
 const fakeProvider: LLMProvider = {
   name: "gemini",
@@ -125,6 +131,11 @@ describe("Chat API", () => {
     expect(res.body.data.model).toBe("gemini-2.5-flash-mock");
     expect(res.body.data.message).toContain("What is Elden Ring?");
     expect(res.body.data.conversationId).toBeTruthy();
+    expect(res.body.data.knowledge).toEqual({
+      status: "no-match",
+      sources: [],
+    });
+    expect(res.body.data.toolsUsed).toEqual([]);
 
     createdConversationId = res.body.data.conversationId;
 
@@ -270,5 +281,86 @@ describe("Chat API", () => {
 
     expect(res.status).toBe(504);
     expect(res.body.success).toBe(false);
+  });
+
+  it("streams chunks and persists only the complete assistant response", async () => {
+    setLLMProviderForTesting({
+      name: "gemini",
+      async generateReply() {
+        throw new Error("The non-streaming provider path should not be used.");
+      },
+      async generateReplyStream(_input, onChunk) {
+        await onChunk("Streamed ");
+        await onChunk("reply.");
+        return {
+          content: "Streamed reply.",
+          model: "gemini-stream-mock",
+        };
+      },
+    });
+
+    const response = await authenticatedStreamingChatRequest().send({
+      message: "Hello",
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.headers["content-type"]).toContain("text/event-stream");
+    expect(response.text.match(/^event: (.+)$/gm)).toEqual([
+      "event: accepted",
+      "event: delta",
+      "event: delta",
+      "event: done",
+    ]);
+
+    const acceptedEvent = response.text.match(
+      /event: accepted\r?\ndata: (.+)\r?\n/
+    );
+    expect(acceptedEvent).toBeTruthy();
+    const { conversationId } = JSON.parse(acceptedEvent![1]);
+    const messages = await prisma.message.findMany({
+      where: { conversationId },
+      orderBy: { createdAt: "asc" },
+    });
+    expect(messages.map(({ role, content }) => ({ role, content }))).toEqual([
+      { role: "user", content: "Hello" },
+      { role: "assistant", content: "Streamed reply." },
+    ]);
+  });
+
+  it("emits a stream error and does not persist a partial assistant reply", async () => {
+    setLLMProviderForTesting({
+      name: "gemini",
+      async generateReply() {
+        throw new Error("The non-streaming provider path should not be used.");
+      },
+      async generateReplyStream(_input, onChunk) {
+        await onChunk("Partial text");
+        throw new LLMProviderError(
+          "The AI provider is currently unavailable. Please try again shortly."
+        );
+      },
+    });
+
+    const response = await authenticatedStreamingChatRequest().send({
+      message: "Hello",
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.text).toContain("event: delta");
+    expect(response.text).toContain("event: error");
+    expect(response.text).not.toContain("event: done");
+
+    const acceptedEvent = response.text.match(
+      /event: accepted\r?\ndata: (.+)\r?\n/
+    );
+    expect(acceptedEvent).toBeTruthy();
+    const { conversationId } = JSON.parse(acceptedEvent![1]);
+    const messages = await prisma.message.findMany({
+      where: { conversationId },
+      orderBy: { createdAt: "asc" },
+    });
+    expect(messages.map(({ role, content }) => ({ role, content }))).toEqual([
+      { role: "user", content: "Hello" },
+    ]);
   });
 });

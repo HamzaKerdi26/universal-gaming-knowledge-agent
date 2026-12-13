@@ -1,0 +1,713 @@
+{
+  "schema_version": "uga.rag-query-dataset/v1",
+  "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b",
+  "original_query_count": 24,
+  "paraphrase_count": 12,
+  "corrected_candidate_count": 2,
+  "total_query_version_count": 38,
+  "parent_relationships": {
+    "P01": "Q01",
+    "P02": "Q02",
+    "P03": "Q03",
+    "P04": "Q04",
+    "P05": "Q05",
+    "P06": "Q06",
+    "P07": "Q07",
+    "P08": "Q08",
+    "P09": "Q11",
+    "P10": "Q13",
+    "P11": "Q15",
+    "P12": "Q16",
+    "P03-C1": "Q03",
+    "P12-C1": "Q16"
+  },
+  "split_policy": "All versions in a query_group_id share the approved development or held_out split; the same corpus snapshot is used in both splits.",
+  "queries": [
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q01",
+      "query_group_id": "Q01",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What kind of world does Elden Ring offer players?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The Elden Ring overview describes the continuous open world and non-fixed exploration.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q02",
+      "query_group_id": "Q02",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "Who is the Tarnished, and what is their overall goal?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The overview describes the Tarnished and the goal of becoming Elden Lord.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q03",
+      "query_group_id": "Q03",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What happened to the Elden Ring, Marika’s children, and the Great Runes?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The lore document describes the Shattering, Great Runes, and demigods.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "How is Elden Ring’s story communicated to players?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The lore document describes indirect storytelling through item descriptions, environment, and dialogue.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q05",
+      "query_group_id": "Q05",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "Which Elden Ring actions use stamina, and why does it matter?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document lists stamina-consuming actions and explains the need to manage stamina.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q06",
+      "query_group_id": "Q06",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What can Ashes of War change about a weapon?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document says Ashes of War can change elemental damage and the attached skill.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "How do sorceries and incantations differ in the local notes?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document describes their attributes, tendencies, and catalysts.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q08",
+      "query_group_id": "Q08",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "Where can Spirit Ashes be summoned, according to the notes?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document says summons are available in most areas except restricted no-summons zones.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q09",
+      "query_group_id": "Q09",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What general behavior of Elden Ring bosses is described, and what playstyle response is mentioned?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document describes aggressive bosses and greater use of mobile builds and dodging.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q10",
+      "query_group_id": "Q10",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What choices does the Dark Souls overview describe near the end of the game?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The overview describes rekindling the First Flame or letting it die.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "How does Dark Souls’ world layout reward exploration?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The overview describes interconnected areas and shortcuts back to earlier checkpoints.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q12",
+      "query_group_id": "Q12",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What happens when a player dies in Dark Souls, according to the overview?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The overview describes dropped currency and reduced maximum health until recovery or loss.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q13",
+      "query_group_id": "Q13",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "How does equipment load affect Dark Souls rolls?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document connects equipment load to roll speed and distance.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q14",
+      "query_group_id": "Q14",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What trade-off does Dark Souls combat create between attacking and defending?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document explains shared stamina costs for offense and defense.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What does the Dark Souls combat document say players need to learn to beat bosses reliably?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The combat document says players need to learn specific boss attack patterns.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q16",
+      "query_group_id": "Q16",
+      "parent_query_id": null,
+      "query_kind": "comparison",
+      "text_version": "original",
+      "query_text": "How do Elden Ring and Dark Souls differ in world structure and combat pace?",
+      "expected_game": [
+        "Elden Ring",
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "The overview and combat passages for both games support a high-level comparison.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "parent_query_id": null,
+      "query_kind": "procedural",
+      "text_version": "original",
+      "query_text": "Give me a step-by-step guide to defeating Malenia.",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "partially_answerable",
+        "explanation": "The Elden Ring combat passage gives only generic boss context, not Malenia-specific steps.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q18",
+      "query_group_id": "Q18",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What are the steps and choices in Ranni’s quest and ending?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "not_answerable",
+        "explanation": "None of the five local documents contains Ranni quest steps or ending conditions.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "parent_query_id": null,
+      "query_kind": "recommendation",
+      "text_version": "original",
+      "query_text": "Where can I find a particular Elden Ring weapon, and what are its stats for a current build?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "ambiguous",
+        "explanation": "Remain ambiguous until the weapon, build, and patch are specified; the corpus has only general weapon and Ashes of War context.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "What does Shadow of the Erdtree add, and how do its bosses work?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "not_answerable",
+        "explanation": "The corpus contains no DLC-specific content; generic boss statements do not answer what the expansion adds.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q21",
+      "query_group_id": "Q21",
+      "parent_query_id": null,
+      "query_kind": "factual",
+      "text_version": "original",
+      "query_text": "How do Skyrim faction questlines affect the ending?",
+      "expected_game": [
+        "Skyrim"
+      ],
+      "seed_expectation": {
+        "query_answerability": "not_answerable",
+        "explanation": "No Skyrim source is present in the local corpus.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "parent_query_id": null,
+      "query_kind": "procedural",
+      "text_version": "original",
+      "query_text": "How do I defeat a Tears of the Kingdom boss, and where is its required gear?",
+      "expected_game": [
+        "The Legend of Zelda: Tears of the Kingdom"
+      ],
+      "seed_expectation": {
+        "query_answerability": "not_answerable",
+        "explanation": "No Tears of the Kingdom source is present in the local corpus.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "parent_query_id": null,
+      "query_kind": "comparison",
+      "text_version": "original",
+      "query_text": "Compare Elden Ring and Baldur’s Gate 3 character builds and quest choices.",
+      "expected_game": [
+        "Elden Ring",
+        "Baldur’s Gate 3"
+      ],
+      "seed_expectation": {
+        "query_answerability": "partially_answerable",
+        "explanation": "The corpus offers only general Elden Ring build context and no Baldur’s Gate 3 evidence.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "Q24",
+      "query_group_id": "Q24",
+      "parent_query_id": null,
+      "query_kind": "ambiguous_question",
+      "text_version": "original",
+      "query_text": "What is the best build?",
+      "expected_game": null,
+      "seed_expectation": {
+        "query_answerability": "ambiguous",
+        "explanation": "The game and build goals are unspecified; keep passage relevance unknown until clarified.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P01",
+      "query_group_id": "Q01",
+      "parent_query_id": "Q01",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Why can I explore the Lands Between without following a fixed route?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q01 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P02",
+      "query_group_id": "Q02",
+      "parent_query_id": "Q02",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "What is the Tarnished supposed to accomplish after being called back?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q02 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P03",
+      "query_group_id": "Q03",
+      "parent_query_id": "Q03",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Why did Marika’s children end up holding different Great Runes?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "partially_answerable",
+        "explanation": "The lore supports that Great Runes were scattered among Marika’s children and followers after the Shattering, but does not establish a causal explanation for why.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "parent_query_id": "Q04",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Where does Elden Ring place clues that help players piece together its story?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q04 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P05",
+      "query_group_id": "Q05",
+      "parent_query_id": "Q05",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Why do I need to manage a resource while attacking, blocking, and dodging in Elden Ring?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q05 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P06",
+      "query_group_id": "Q06",
+      "parent_query_id": "Q06",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Can I alter a weapon’s elemental damage and special move in Elden Ring?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q06 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "parent_query_id": "Q07",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Which magic school uses Intelligence, which uses Faith, and what catalyst is needed?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q07 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P08",
+      "query_group_id": "Q08",
+      "parent_query_id": "Q08",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Are Spirit Ash allies available in every area?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q08 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "parent_query_id": "Q11",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "How do Lordran’s areas connect back to earlier routes and checkpoints?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q11 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P10",
+      "query_group_id": "Q13",
+      "parent_query_id": "Q13",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "Why can carrying more weight change how quickly or far I roll in Dark Souls?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q13 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "parent_query_id": "Q15",
+      "query_kind": "factual",
+      "text_version": "paraphrase",
+      "query_text": "What should I learn about a Dark Souls boss before I can beat it consistently?",
+      "expected_game": [
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Inherits Q15 answerability and evidence expectations.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "held_out"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P12",
+      "query_group_id": "Q16",
+      "parent_query_id": "Q16",
+      "query_kind": "comparison",
+      "text_version": "paraphrase",
+      "query_text": "How does Elden Ring’s open exploration compare with Dark Souls’ connected map?",
+      "expected_game": [
+        "Elden Ring",
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "Preserved as the narrower world-structure paraphrase; it does not ask about combat pace.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P03-C1",
+      "query_group_id": "Q03",
+      "parent_query_id": "Q03",
+      "query_kind": "factual",
+      "text_version": "corrected_candidate",
+      "query_text": "How were Great Runes held by Marika’s children after the Shattering?",
+      "expected_game": [
+        "Elden Ring"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "This candidate asks what the corpus states about Great Runes after the Shattering without asserting an unsupported cause.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    },
+    {
+      "schema_version": "uga.rag-query/v1",
+      "query_id": "P12-C1",
+      "query_group_id": "Q16",
+      "parent_query_id": "Q16",
+      "query_kind": "comparison",
+      "text_version": "corrected_candidate",
+      "query_text": "How do the games differ in world layout and combat pace?",
+      "expected_game": [
+        "Elden Ring",
+        "Dark Souls"
+      ],
+      "seed_expectation": {
+        "query_answerability": "answerable",
+        "explanation": "This candidate retains both world-layout and combat-pace aspects of Q16.",
+        "status": "unreviewed_expectation"
+      },
+      "split": "development"
+    }
+  ]
+}

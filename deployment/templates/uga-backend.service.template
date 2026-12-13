@@ -1,0 +1,32 @@
+# Template only. Replace every __PLACEHOLDER__ before installing as a unit.
+[Unit]
+Description=UGA backend API
+# Adjust postgresql.service if the selected PostgreSQL package uses another unit name.
+After=network-online.target postgresql.service qdrant.service
+Wants=network-online.target postgresql.service qdrant.service
+
+[Service]
+Type=simple
+User=__BACKEND_SERVICE_USER__
+Group=__BACKEND_SERVICE_GROUP__
+WorkingDirectory=__BACKEND_DIRECTORY__
+# Keep this file outside the repository and root-owned with restricted permissions.
+# Include runtime DATABASE_URL, JWT_SECRET, FRONTEND_ORIGINS, GEMINI_API_KEY,
+# QDRANT_URL, and QDRANT_API_KEY; do not include MIGRATION_DATABASE_URL.
+EnvironmentFile=__BACKEND_RUNTIME_ENV_FILE__
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=5000
+UnsetEnvironment=MIGRATION_DATABASE_URL
+ExecStart=__NODE_BINARY__ __BACKEND_DIRECTORY__/dist/server.js
+Restart=on-failure
+RestartSec=5s
+# 120s is a drain budget; per-call limits exist, but no total request deadline does.
+TimeoutStopSec=120s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

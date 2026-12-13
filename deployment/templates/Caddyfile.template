@@ -1,0 +1,4 @@
+# Template only. Replace api.example.com with the public API hostname.
+api.example.com {
+    reverse_proxy 127.0.0.1:5000
+}

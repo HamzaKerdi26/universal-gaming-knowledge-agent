@@ -1,0 +1,3176 @@
+query_id,query_group_id,query_text,expected_game,document_id,chunk_id,passage_text,passage_label,explanation,reviewer_id,review_status,game_match,evidence_sufficiency
+Q01,Q01,What kind of world does Elden Ring offer players?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q01,Q01,What kind of world does Elden Ring offer players?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q01,Q01,What kind of world does Elden Ring offer players?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q01,Q01,What kind of world does Elden Ring offer players?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q01,Q01,What kind of world does Elden Ring offer players?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q02,Q02,"Who is the Tarnished, and what is their overall goal?","[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q02,Q02,"Who is the Tarnished, and what is their overall goal?","[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q02,Q02,"Who is the Tarnished, and what is their overall goal?","[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q02,Q02,"Who is the Tarnished, and what is their overall goal?","[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q02,Q02,"Who is the Tarnished, and what is their overall goal?","[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q03,Q03,"What happened to the Elden Ring, Marika’s children, and the Great Runes?","[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q03,Q03,"What happened to the Elden Ring, Marika’s children, and the Great Runes?","[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q03,Q03,"What happened to the Elden Ring, Marika’s children, and the Great Runes?","[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q03,Q03,"What happened to the Elden Ring, Marika’s children, and the Great Runes?","[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q03,Q03,"What happened to the Elden Ring, Marika’s children, and the Great Runes?","[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q05,Q05,"Which Elden Ring actions use stamina, and why does it matter?","[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q05,Q05,"Which Elden Ring actions use stamina, and why does it matter?","[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q05,Q05,"Which Elden Ring actions use stamina, and why does it matter?","[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q05,Q05,"Which Elden Ring actions use stamina, and why does it matter?","[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q05,Q05,"Which Elden Ring actions use stamina, and why does it matter?","[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q06,Q06,What can Ashes of War change about a weapon?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q06,Q06,What can Ashes of War change about a weapon?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q06,Q06,What can Ashes of War change about a weapon?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q06,Q06,What can Ashes of War change about a weapon?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q06,Q06,What can Ashes of War change about a weapon?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q08,Q08,"Where can Spirit Ashes be summoned, according to the notes?","[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q08,Q08,"Where can Spirit Ashes be summoned, according to the notes?","[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q08,Q08,"Where can Spirit Ashes be summoned, according to the notes?","[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q08,Q08,"Where can Spirit Ashes be summoned, according to the notes?","[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q08,Q08,"Where can Spirit Ashes be summoned, according to the notes?","[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q09,Q09,"What general behavior of Elden Ring bosses is described, and what playstyle response is mentioned?","[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q09,Q09,"What general behavior of Elden Ring bosses is described, and what playstyle response is mentioned?","[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q09,Q09,"What general behavior of Elden Ring bosses is described, and what playstyle response is mentioned?","[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q09,Q09,"What general behavior of Elden Ring bosses is described, and what playstyle response is mentioned?","[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q09,Q09,"What general behavior of Elden Ring bosses is described, and what playstyle response is mentioned?","[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q10,Q10,What choices does the Dark Souls overview describe near the end of the game?,"[""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q10,Q10,What choices does the Dark Souls overview describe near the end of the game?,"[""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q10,Q10,What choices does the Dark Souls overview describe near the end of the game?,"[""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q10,Q10,What choices does the Dark Souls overview describe near the end of the game?,"[""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q10,Q10,What choices does the Dark Souls overview describe near the end of the game?,"[""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q12,Q12,"What happens when a player dies in Dark Souls, according to the overview?","[""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q12,Q12,"What happens when a player dies in Dark Souls, according to the overview?","[""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q12,Q12,"What happens when a player dies in Dark Souls, according to the overview?","[""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q12,Q12,"What happens when a player dies in Dark Souls, according to the overview?","[""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q12,Q12,"What happens when a player dies in Dark Souls, according to the overview?","[""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q13,Q13,How does equipment load affect Dark Souls rolls?,"[""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q13,Q13,How does equipment load affect Dark Souls rolls?,"[""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q13,Q13,How does equipment load affect Dark Souls rolls?,"[""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q13,Q13,How does equipment load affect Dark Souls rolls?,"[""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q13,Q13,How does equipment load affect Dark Souls rolls?,"[""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q14,Q14,What trade-off does Dark Souls combat create between attacking and defending?,"[""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q14,Q14,What trade-off does Dark Souls combat create between attacking and defending?,"[""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q14,Q14,What trade-off does Dark Souls combat create between attacking and defending?,"[""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q14,Q14,What trade-off does Dark Souls combat create between attacking and defending?,"[""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q14,Q14,What trade-off does Dark Souls combat create between attacking and defending?,"[""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q16,Q16,How do Elden Ring and Dark Souls differ in world structure and combat pace?,"[""Elden Ring"",""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q16,Q16,How do Elden Ring and Dark Souls differ in world structure and combat pace?,"[""Elden Ring"",""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q16,Q16,How do Elden Ring and Dark Souls differ in world structure and combat pace?,"[""Elden Ring"",""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q16,Q16,How do Elden Ring and Dark Souls differ in world structure and combat pace?,"[""Elden Ring"",""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q16,Q16,How do Elden Ring and Dark Souls differ in world structure and combat pace?,"[""Elden Ring"",""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q18,Q18,What are the steps and choices in Ranni’s quest and ending?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q18,Q18,What are the steps and choices in Ranni’s quest and ending?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q18,Q18,What are the steps and choices in Ranni’s quest and ending?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q18,Q18,What are the steps and choices in Ranni’s quest and ending?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q18,Q18,What are the steps and choices in Ranni’s quest and ending?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q21,Q21,How do Skyrim faction questlines affect the ending?,"[""Skyrim""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q21,Q21,How do Skyrim faction questlines affect the ending?,"[""Skyrim""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q21,Q21,How do Skyrim faction questlines affect the ending?,"[""Skyrim""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q21,Q21,How do Skyrim faction questlines affect the ending?,"[""Skyrim""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q21,Q21,How do Skyrim faction questlines affect the ending?,"[""Skyrim""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+Q24,Q24,What is the best build?,null,elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+Q24,Q24,What is the best build?,null,elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+Q24,Q24,What is the best build?,null,elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+Q24,Q24,What is the best build?,null,dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+Q24,Q24,What is the best build?,null,dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P01,Q01,Why can I explore the Lands Between without following a fixed route?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P01,Q01,Why can I explore the Lands Between without following a fixed route?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P01,Q01,Why can I explore the Lands Between without following a fixed route?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P01,Q01,Why can I explore the Lands Between without following a fixed route?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P01,Q01,Why can I explore the Lands Between without following a fixed route?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P02,Q02,What is the Tarnished supposed to accomplish after being called back?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P02,Q02,What is the Tarnished supposed to accomplish after being called back?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P02,Q02,What is the Tarnished supposed to accomplish after being called back?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P02,Q02,What is the Tarnished supposed to accomplish after being called back?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P02,Q02,What is the Tarnished supposed to accomplish after being called back?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P03,Q03,Why did Marika’s children end up holding different Great Runes?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P03,Q03,Why did Marika’s children end up holding different Great Runes?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P03,Q03,Why did Marika’s children end up holding different Great Runes?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P03,Q03,Why did Marika’s children end up holding different Great Runes?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P03,Q03,Why did Marika’s children end up holding different Great Runes?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P05,Q05,"Why do I need to manage a resource while attacking, blocking, and dodging in Elden Ring?","[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P05,Q05,"Why do I need to manage a resource while attacking, blocking, and dodging in Elden Ring?","[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P05,Q05,"Why do I need to manage a resource while attacking, blocking, and dodging in Elden Ring?","[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P05,Q05,"Why do I need to manage a resource while attacking, blocking, and dodging in Elden Ring?","[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P05,Q05,"Why do I need to manage a resource while attacking, blocking, and dodging in Elden Ring?","[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P06,Q06,Can I alter a weapon’s elemental damage and special move in Elden Ring?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P06,Q06,Can I alter a weapon’s elemental damage and special move in Elden Ring?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P06,Q06,Can I alter a weapon’s elemental damage and special move in Elden Ring?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P06,Q06,Can I alter a weapon’s elemental damage and special move in Elden Ring?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P06,Q06,Can I alter a weapon’s elemental damage and special move in Elden Ring?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P08,Q08,Are Spirit Ash allies available in every area?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P08,Q08,Are Spirit Ash allies available in every area?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P08,Q08,Are Spirit Ash allies available in every area?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P08,Q08,Are Spirit Ash allies available in every area?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P08,Q08,Are Spirit Ash allies available in every area?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P10,Q13,Why can carrying more weight change how quickly or far I roll in Dark Souls?,"[""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P10,Q13,Why can carrying more weight change how quickly or far I roll in Dark Souls?,"[""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P10,Q13,Why can carrying more weight change how quickly or far I roll in Dark Souls?,"[""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P10,Q13,Why can carrying more weight change how quickly or far I roll in Dark Souls?,"[""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P10,Q13,Why can carrying more weight change how quickly or far I roll in Dark Souls?,"[""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P12,Q16,How does Elden Ring’s open exploration compare with Dark Souls’ connected map?,"[""Elden Ring"",""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P12,Q16,How does Elden Ring’s open exploration compare with Dark Souls’ connected map?,"[""Elden Ring"",""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P12,Q16,How does Elden Ring’s open exploration compare with Dark Souls’ connected map?,"[""Elden Ring"",""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P12,Q16,How does Elden Ring’s open exploration compare with Dark Souls’ connected map?,"[""Elden Ring"",""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P12,Q16,How does Elden Ring’s open exploration compare with Dark Souls’ connected map?,"[""Elden Ring"",""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P03-C1,Q03,How were Great Runes held by Marika’s children after the Shattering?,"[""Elden Ring""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P03-C1,Q03,How were Great Runes held by Marika’s children after the Shattering?,"[""Elden Ring""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P03-C1,Q03,How were Great Runes held by Marika’s children after the Shattering?,"[""Elden Ring""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P03-C1,Q03,How were Great Runes held by Marika’s children after the Shattering?,"[""Elden Ring""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P03-C1,Q03,How were Great Runes held by Marika’s children after the Shattering?,"[""Elden Ring""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,
+P12-C1,Q16,How do the games differ in world layout and combat pace?,"[""Elden Ring"",""Dark Souls""]",elden-ring-overview,elden-ring-overview-chunk-0,"# Elden Ring
+
+Elden Ring is an open-world action role-playing game developed by
+FromSoftware. It was created with worldbuilding contributions from
+fantasy author George R. R. Martin and released in early 2022.
+
+Players take on the role of a Tarnished, a wanderer drawn back to the
+Lands Between after the shattering of the Elden Ring, a powerful artifact
+that once bound the realm together. The world is ruled by demigods, each
+holding a shard of the Ring, and the player's overarching goal is to
+defeat them and restore the Ring in order to become the new Elden Lord.
+
+Unlike FromSoftware's earlier Souls games, which are largely linear or
+built around a hub-and-spoke structure, Elden Ring presents a large
+continuous open world. Players are free to explore in almost any order,
+discovering dungeons, ruins, and hidden areas at their own pace instead of
+following a fixed critical path.
+
+The game blends the studio's traditional difficult, deliberate combat
+with open-world elements such as a rideable spectral steed, a full
+day-night cycle, and a wide variety of side content scattered across the
+map. It was widely praised for combining that traditional Souls-style
+challenge with the freedom of open-world exploration.",,,,,,
+P12-C1,Q16,How do the games differ in world layout and combat pace?,"[""Elden Ring"",""Dark Souls""]",elden-ring-lore,elden-ring-lore-chunk-0,"# Elden Ring Lore
+
+The world of Elden Ring, the Lands Between, was once held together by the
+Elden Ring itself, a source of order maintained by Queen Marika the
+Eternal. When the Ring was shattered in an event known as the Shattering,
+its many runes were scattered among Marika's children and their
+followers, who became known as demigods. Each demigod claims a Great Rune
+drawn from a shard of the original Ring, and each has since carved out
+their own fractured territory, often twisted by the corrupting influence
+of the power they hold.
+
+The player character, the Tarnished, was once exiled from the Lands
+Between long before the story begins, stripped of the grace that once
+guided them. The shattering of the Elden Ring causes that grace to
+return, calling exiled Tarnished back to the Lands Between to compete for
+the demigods' Great Runes and, ultimately, the right to become the new
+Elden Lord.
+
+As is typical of FromSoftware's storytelling, much of Elden Ring's lore
+is delivered indirectly — through item descriptions, environmental
+details, and short, often cryptic dialogue rather than direct exposition.
+Piecing together the relationships between Marika, her children, and the
+various factions across the map is left largely to the player, which has
+made community lore analysis a major part of how the game's story is
+understood and discussed.",,,,,,
+P12-C1,Q16,How do the games differ in world layout and combat pace?,"[""Elden Ring"",""Dark Souls""]",elden-ring-combat,elden-ring-combat-chunk-0,"# Elden Ring Combat
+
+Combat in Elden Ring follows the deliberate, stamina-driven style
+FromSoftware is known for. Every action — attacking, blocking, dodging,
+and using items — consumes stamina, so managing that resource carefully
+is central to surviving encounters.
+
+Players can choose from a wide range of weapon types, each with its own
+attack patterns and associated skill. Weapons can be infused with
+different Ashes of War, letting players change both the elemental damage
+type of a weapon and the special skill attached to it. This makes build
+variety much wider than in earlier entries in the series, since almost
+any weapon can be adapted to different playstyles.
+
+Magic is split into two broad schools: sorceries, which draw on
+intelligence and tend toward direct offensive spells, and incantations,
+which draw on faith and lean toward buffs, healing, and area-based
+effects. Both require the right catalyst — a staff for sorceries or a
+seal for incantations — to cast.
+
+A significant addition for this game is Spirit Ashes, summonable allies
+that can be called in most areas outside of certain restricted ""no
+summons"" zones. Spirit summons range from weak but numerous skeletons to
+powerful named allies, and they can meaningfully change the difficulty of
+tough fights by drawing enemy attention away from the player.
+
+Bosses are generally more aggressive than in prior FromSoftware titles,
+with faster attack chains and larger movesets, which pushed many players
+toward more mobile builds and heavier use of dodging over blocking.",,,,,,
+P12-C1,Q16,How do the games differ in world layout and combat pace?,"[""Elden Ring"",""Dark Souls""]",dark-souls-overview,dark-souls-overview-chunk-0,"# Dark Souls
+
+Dark Souls is an action role-playing game developed by FromSoftware,
+first released in 2011 as a spiritual successor to the studio's earlier
+game Demon's Souls. It is widely credited with establishing the ""Souls-like""
+genre and popularizing a design philosophy built around high difficulty,
+sparse guidance, and a strong sense of earned progress.
+
+The game is set in the kingdom of Lordran, a decaying world where fire —
+the force that originally brought light, life, and distinct beings into
+existence — is beginning to fade. The player takes on the role of an
+Undead who has escaped confinement and sets out to either rekindle the
+First Flame or let it die out, depending on the choices made near the
+end of the game.
+
+Dark Souls is known for its interconnected level design, in which
+distinct areas loop back and connect to one another in ways that
+gradually reveal a coherent map, often rewarding careful exploration with
+shortcuts back to earlier checkpoints. Death is a core mechanic: dying
+causes the player to drop their accumulated currency at the location of
+death and reduces their maximum health until it's recovered — or lost for
+good if the player dies again before reaching it.
+
+The game's minimal hand-holding, combined with methodical, high-stakes
+combat, became a defining influence on a large number of later action
+RPGs from many different studios.",,,,,,
+P12-C1,Q16,How do the games differ in world layout and combat pace?,"[""Elden Ring"",""Dark Souls""]",dark-souls-combat,dark-souls-combat-chunk-0,"# Dark Souls Combat
+
+Combat in Dark Souls is slower and more deliberate than in most action
+games, built around careful positioning, timing, and stamina management
+rather than fast reflexes alone. Attacking, rolling, and blocking all
+consume stamina from a shared pool, so players have to constantly weigh
+offense against their ability to defend or escape afterward.
+
+Equipment load plays a significant role: how much weight a player is
+carrying relative to their stats determines their roll speed and
+distance, which in turn affects how safely they can dodge incoming
+attacks. This creates a natural trade-off between wearing heavier armor
+for protection and staying light enough to dodge effectively.
+
+Most enemies, including regular ones, can kill an underleveled or
+careless player in just a few hits, which encourages a cautious,
+almost puzzle-like approach to unfamiliar areas — learning enemy attack
+patterns and level layouts through repeated attempts rather than relying
+on raw stats to push through danger.
+
+Boss fights are typically one-on-one encounters in dedicated arenas, and
+serve as the game's main difficulty spikes. Unlike many regular enemies,
+bosses generally require the player to learn a very specific set of
+attack patterns before a fight can be reliably won.",,,,,,

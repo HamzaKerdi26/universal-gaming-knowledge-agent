@@ -1,4 +1,9 @@
-import { ADMIN_AUTHORIZATION, createAdminTestUsers, deleteAdminTestUsers } from "./helpers/adminTestAuth";
+import {
+  ADMIN_AUTHORIZATION,
+  NON_ADMIN_AUTHORIZATION,
+  createAdminTestUsers,
+  deleteAdminTestUsers,
+} from "./helpers/adminTestAuth";
 
 const mockUpsertChunks = jest.fn();
 
@@ -109,15 +114,31 @@ describe("RAG API", () => {
   });
 
   describe("GET /api/rag/documents/:documentId/chunks", () => {
-    it("returns the chunks produced by a prior ingestion", async () => {
+    it("rejects an unauthenticated request", async () => {
+      const res = await request(app).get(
+        "/api/rag/documents/elden-ring-overview/chunks"
+      );
+
+      expect(res.status).toBe(401);
+    });
+
+    it("rejects an authenticated non-admin request", async () => {
+      const res = await request(app)
+        .get("/api/rag/documents/elden-ring-overview/chunks")
+        .set("Authorization", NON_ADMIN_AUTHORIZATION);
+
+      expect(res.status).toBe(403);
+    });
+
+    it("allows an admin to return the chunks produced by prior ingestion", async () => {
       await request(app)
         .post("/api/rag/ingest")
         .set("Authorization", ADMIN_AUTHORIZATION)
         .send({ path: "data/knowledge/elden-ring" });
 
-      const res = await request(app).get(
-        "/api/rag/documents/elden-ring-overview/chunks"
-      );
+      const res = await request(app)
+        .get("/api/rag/documents/elden-ring-overview/chunks")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(200);
       expect(res.body.success).toBe(true);
@@ -128,9 +149,9 @@ describe("RAG API", () => {
     });
 
     it("returns 404 for a document that was never ingested", async () => {
-      const res = await request(app).get(
-        "/api/rag/documents/never-ingested-doc/chunks"
-      );
+      const res = await request(app)
+        .get("/api/rag/documents/never-ingested-doc/chunks")
+        .set("Authorization", ADMIN_AUTHORIZATION);
 
       expect(res.status).toBe(404);
       expect(res.body.success).toBe(false);

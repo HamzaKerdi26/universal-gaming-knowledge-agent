@@ -8,10 +8,14 @@ validateStartupConfig();
 
 const app = createApp();
 
-const server = app.listen(env.port, () => {
+const onListening = () => {
   logger.info(`Server listening on port ${env.port} (${env.nodeEnv})`);
   logger.info(`Swagger docs available at http://localhost:${env.port}/api/docs`);
-});
+};
+
+const server = env.host
+  ? app.listen(env.port, env.host, onListening)
+  : app.listen(env.port, onListening);
 
 async function shutdown(signal: string): Promise<void> {
   logger.info(`Received ${signal}, shutting down gracefully...`);

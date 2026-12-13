@@ -1,6 +1,9 @@
 import { Conversation } from "@prisma/client";
 import { prisma } from "../config/prisma";
 
+const CHAT_DB_MAX_WAIT_MS = 2_000;
+const CHAT_DB_TRANSACTION_TIMEOUT_MS = 10_000;
+
 export const conversationRepository = {
   async findPageForUser(
     userId: string,
@@ -21,7 +24,11 @@ export const conversationRepository = {
   },
 
   findByIdForUser(id: string, userId: string): Promise<Conversation | null> {
-    return prisma.conversation.findFirst({ where: { id, userId } });
+    return prisma.$transaction(
+      (transaction) =>
+        transaction.conversation.findFirst({ where: { id, userId } }),
+      { maxWait: CHAT_DB_MAX_WAIT_MS, timeout: CHAT_DB_TRANSACTION_TIMEOUT_MS }
+    );
   },
 
   create(userId: string, title?: string): Promise<Conversation> {

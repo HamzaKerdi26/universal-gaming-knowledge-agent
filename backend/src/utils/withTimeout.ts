@@ -10,15 +10,37 @@ export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 
 export function withAbortableTimeout<T>(
   operation: (signal: AbortSignal) => Promise<T>,
-  ms: number
+  ms: number,
+  parentSignal?: AbortSignal
 ): Promise<T> {
   const controller = new AbortController();
   return new Promise((resolve, reject) => {
     let settled = false;
-    const timer = setTimeout(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const cleanup = () => {
+      if (timer !== undefined) clearTimeout(timer);
+      parentSignal?.removeEventListener("abort", onParentAbort);
+    };
+    const onParentAbort = () => {
+      if (settled) return;
+      settled = true;
+      const reason = parentSignal?.reason ?? new Error("Operation aborted");
+      controller.abort(reason);
+      cleanup();
+      reject(reason);
+    };
+
+    if (parentSignal?.aborted) {
+      onParentAbort();
+      return;
+    }
+
+    parentSignal?.addEventListener("abort", onParentAbort, { once: true });
+    timer = setTimeout(() => {
       if (settled) return;
       settled = true;
       controller.abort();
+      cleanup();
       reject(new TimeoutError("Request timed out"));
     }, ms);
 
@@ -27,7 +49,7 @@ export function withAbortableTimeout<T>(
       promise = operation(controller.signal);
     } catch (error) {
       settled = true;
-      clearTimeout(timer);
+      cleanup();
       reject(error);
       return;
     }
@@ -36,13 +58,13 @@ export function withAbortableTimeout<T>(
       (result) => {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
+        cleanup();
         resolve(result);
       },
       (error) => {
         if (settled) return;
         settled = true;
-        clearTimeout(timer);
+        cleanup();
         reject(error);
       }
     );

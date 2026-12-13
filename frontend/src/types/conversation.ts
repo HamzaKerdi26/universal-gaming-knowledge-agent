@@ -12,4 +12,5 @@ export interface ConversationMessage {
   role: "user" | "assistant" | "system";
   content: string;
   createdAt: string;
+  metadata?: unknown | null;
 }

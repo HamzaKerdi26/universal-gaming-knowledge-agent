@@ -6,6 +6,7 @@ import { env } from "../../config/env";
 import { logger } from "../../utils/logger";
 
 const DEFAULT_SEARCH_LIMIT = 5;
+const SEARCH_TIMEOUT_SECONDS = 8;
 
 // Thin wrapper around the raw Qdrant REST client: collection management
 // plus upsert/search/delete on the configured collection. Callers never
@@ -22,7 +23,44 @@ export const qdrantService = {
 
     try {
       const exists = await collectionExists(client);
-      if (exists) return;
+      if (exists) {
+        const collection = await client.getCollection(env.vector.qdrantCollection);
+        const vectors = collection.config?.params?.vectors;
+
+        let existingVectorSize: number | undefined;
+        let existingDistance: string | undefined;
+        if (vectors && typeof vectors === "object" && "size" in vectors) {
+          const vectorConfig = vectors as { size?: unknown; distance?: unknown };
+          const size = vectorConfig.size;
+          if (typeof size === "number") existingVectorSize = size;
+          if (typeof vectorConfig.distance === "string") {
+            existingDistance = vectorConfig.distance;
+          }
+        }
+
+        if (existingVectorSize === undefined) {
+          throw new QdrantError(
+            `Qdrant collection "${env.vector.qdrantCollection}" does not expose a single dense vector size.`,
+            500
+          );
+        }
+
+        if (existingDistance !== "Cosine") {
+          throw new QdrantError(
+            `Qdrant collection "${env.vector.qdrantCollection}" uses ${existingDistance ?? "an unknown"} distance, but Cosine distance is required.`,
+            500
+          );
+        }
+
+        if (existingVectorSize !== vectorSize) {
+          throw new QdrantError(
+            `Qdrant collection "${env.vector.qdrantCollection}" uses ${existingVectorSize}-dimensional vectors, but the embedding provider is configured for ${vectorSize} dimensions.`,
+            500
+          );
+        }
+
+        return;
+      }
 
       await client.createCollection(env.vector.qdrantCollection, {
         vectors: { size: vectorSize, distance: "Cosine" },
@@ -33,7 +71,8 @@ export const qdrantService = {
         distance: "Cosine",
       });
     } catch (err) {
-      throw wrapQdrantError(err, "create the Qdrant collection");
+      if (err instanceof QdrantError) throw err;
+      throw wrapQdrantError(err, "ensure the Qdrant collection");
     }
   },
 
@@ -61,8 +100,12 @@ export const qdrantService = {
 
   async searchPoints(
     vector: number[],
-    options: VectorSearchOptions = {}
+    options: VectorSearchOptions = {},
+    signal?: AbortSignal
   ): Promise<VectorSearchMatch[]> {
+    if (signal?.aborted) {
+      throw signal.reason ?? new Error("Request aborted");
+    }
     const client = getQdrantClient();
 
     // Deliberately NOT catching collectionExists() failures here: a
@@ -76,6 +119,9 @@ export const qdrantService = {
       exists = await collectionExists(client);
     } catch (err) {
       throw wrapQdrantError(err, "search Qdrant");
+    }
+    if (signal?.aborted) {
+      throw signal.reason ?? new Error("Request aborted");
     }
     if (!exists) {
       throw new QdrantError(
@@ -91,6 +137,7 @@ export const qdrantService = {
     try {
       const response = await client.query(env.vector.qdrantCollection, {
         query: vector,
+        timeout: SEARCH_TIMEOUT_SECONDS,
         filter: must.length > 0 ? { must } : undefined,
         limit: options.limit ?? DEFAULT_SEARCH_LIMIT,
         with_payload: true,

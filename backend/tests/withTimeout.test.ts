@@ -40,4 +40,25 @@ describe("withAbortableTimeout", () => {
 
     expect(jest.getTimerCount()).toBe(0);
   });
+
+  it("aborts signal-aware work when the caller cancels", async () => {
+    const parent = new AbortController();
+    const reason = new Error("client disconnected");
+    let receivedSignal: AbortSignal | undefined;
+    const operation = jest.fn(
+      (signal: AbortSignal) =>
+        new Promise<never>((_resolve, reject) => {
+          receivedSignal = signal;
+          signal.addEventListener("abort", () => reject(signal.reason), {
+            once: true,
+          });
+        })
+    );
+
+    const result = withAbortableTimeout(operation, 30_000, parent.signal);
+    parent.abort(reason);
+
+    await expect(result).rejects.toBe(reason);
+    expect(receivedSignal?.aborted).toBe(true);
+  });
 });

@@ -58,10 +58,12 @@ describe("Phase 10B security controls", () => {
     expect(adminReachesValidation.status).toBe(400);
   });
 
-  it("protects RAG ingestion and source imports, leaving public reads available", async () => {
+  it("protects provider searches and admin writes while leaving source listing public", async () => {
     const unauthenticatedIngest = await request(app).post("/api/rag/ingest").send({});
     const forbiddenIngest = await request(app).post("/api/rag/ingest").set(nonAdminHeader).send({});
     const adminIngestValidation = await request(app).post("/api/rag/ingest").set(adminHeader).send({});
+    const unauthenticatedRagSearch = await request(app).post("/api/rag/search").send({ query: "test" });
+    const unauthenticatedSourceSearch = await request(app).get("/api/sources/wiki/search?q=test");
     const unauthenticatedImport = await request(app).post("/api/sources/wiki/import").send({});
     const forbiddenImport = await request(app).post("/api/sources/wiki/import").set(nonAdminHeader).send({});
     const adminImportValidation = await request(app).post("/api/sources/wiki/import").set(adminHeader).send({});
@@ -70,6 +72,8 @@ describe("Phase 10B security controls", () => {
     expect(unauthenticatedIngest.status).toBe(401);
     expect(forbiddenIngest.status).toBe(403);
     expect(adminIngestValidation.status).toBe(400);
+    expect(unauthenticatedRagSearch.status).toBe(401);
+    expect(unauthenticatedSourceSearch.status).toBe(401);
     expect(unauthenticatedImport.status).toBe(401);
     expect(forbiddenImport.status).toBe(403);
     expect(adminImportValidation.status).toBe(400);
@@ -103,14 +107,14 @@ describe("Phase 10B security controls", () => {
       request(app).post("/api/sources/wiki/import").set(adminHeader).send({}),
     ]);
     const ragSearchResponses = await Promise.all([
-      request(app).post("/api/rag/search").send({}),
-      request(app).post("/api/rag/search").send({}),
-      request(app).post("/api/rag/search").send({}),
+      request(app).post("/api/rag/search").set(adminHeader).send({}),
+      request(app).post("/api/rag/search").set(adminHeader).send({}),
+      request(app).post("/api/rag/search").set(adminHeader).send({}),
     ]);
     const sourceSearchResponses = await Promise.all([
-      request(app).get("/api/sources/wiki/search"),
-      request(app).get("/api/sources/wiki/search"),
-      request(app).get("/api/sources/wiki/search"),
+      request(app).get("/api/sources/wiki/search").set(adminHeader),
+      request(app).get("/api/sources/wiki/search").set(adminHeader),
+      request(app).get("/api/sources/wiki/search").set(adminHeader),
     ]);
 
     for (const responses of [
@@ -163,6 +167,8 @@ describe("Phase 10B security controls", () => {
     })).toThrow(/JWT_SECRET/);
     expect(() => validateStartupConfig({
       ...env,
+      host: "127.0.0.1",
+      nodeEnv: "production",
       isProduction: true,
       cors: { allowedOrigins: [] },
     })).toThrow(/FRONTEND_ORIGINS/);

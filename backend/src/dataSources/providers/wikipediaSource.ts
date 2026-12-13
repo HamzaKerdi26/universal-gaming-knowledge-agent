@@ -6,6 +6,7 @@ import { DataSourceError } from "../errors";
 
 const REQUEST_TIMEOUT_MS = 10_000;
 const BASE_URL = "https://en.wikipedia.org/w/api.php";
+const USER_AGENT = "UGA/1.00 (Universal Gaming Knowledge Agent)";
 // Defensive cap on how much article text is pulled into one record —
 // long-running franchise articles can be very large, and there's no
 // need to embed an entire article verbatim to be useful as RAG context;
@@ -90,7 +91,10 @@ export class WikipediaSource implements DataSource {
   private async fetchJson<T>(url: string, action: string): Promise<T> {
     let response: Response;
     try {
-      response = await withAbortableTimeout((signal) => fetch(url, { signal }), REQUEST_TIMEOUT_MS);
+      response = await withAbortableTimeout(
+        (signal) => fetch(url, { signal, headers: { "User-Agent": USER_AGENT } }),
+        REQUEST_TIMEOUT_MS
+      );
     } catch (err) {
       logger.error(`Wikipedia source failed to ${action}`, {
         message: err instanceof Error ? err.message : String(err),

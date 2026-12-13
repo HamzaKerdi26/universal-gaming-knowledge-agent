@@ -38,7 +38,7 @@ disposable prototype — later phases extend this exact project.
 
 ## 4. Prerequisites
 
-- Node.js 18+ and npm
+- Node.js `^22.12.0 || >=24.0.0` and npm
 - A running PostgreSQL 14+ instance (local or remote)
 
 ## 5. PostgreSQL setup
@@ -64,12 +64,29 @@ cp .env.example .env
 ```env
 PORT=5000
 DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/gaming_agent
+# [REQUIRED IN PRODUCTION] Set NODE_ENV=production before deploying to production.
+# This enables production safety checks: empty CORS allowlist rejection,
+# combined logging, and other production-only validations in startupValidation.ts.
 NODE_ENV=development
+# [REQUIRED IN PRODUCTION] Change NODE_ENV to "production" when deploying to production.
 JWT_SECRET=replace-with-a-random-secret-of-at-least-32-characters
 JWT_EXPIRES_IN_SECONDS=3600
 ```
 
 `.env` is git-ignored and must never be committed.
+
+**Migration credential separation:** The API runtime uses only
+`DATABASE_URL`. Migration commands use `MIGRATION_DATABASE_URL` through
+`scripts/migrate.ps1`. Keep the migration credential available only to the
+migration process: never use a migration-enabled `.env` file for the deployed
+API runtime, and never let the API process inherit `MIGRATION_DATABASE_URL`.
+Production migrations must run in a separate migration/release step before the
+new application version starts.
+
+**Windows wrapper limitation:** `scripts/migrate.ps1` currently reads
+`MIGRATION_DATABASE_URL` from a physical `backend/.env` file. Environment-only
+secret injection is not supported. This repository does not configure or imply
+an existing hosting-provider or CI/CD workflow.
 
 **Authentication (Phase 9):** Set `JWT_SECRET` to a randomly generated
 secret of at least 32 characters; it is required for registration, login,
@@ -116,13 +133,41 @@ npx prisma generate
 
 ## 9. Run the database migration
 
-```bash
-npx prisma migrate dev
+On Windows, use the npm aliases below. Use `dev` only for local development;
+production migrations must use `deploy`, never `dev`.
+
+```powershell
+npm run prisma:migrate:dev
+npm run prisma:migrate:deploy
+npm run prisma:migrate:status
 ```
+
+The wrapper accepts only `dev`, `deploy`, or `status`. Any other migration
+command (for example `reset` or `db push`) is rejected by its argument
+validation. Use `dev` for development, `deploy` in the separate production
+migration/release step, and `status` to inspect migration state.
 
 This creates the `users`, `games`, `conversations`, and `messages` tables
 (and the `MessageRole` enum) in your `gaming_agent` database, based on
 `prisma/schema.prisma`.
+
+The wrapper temporarily supplies the migration credential as `DATABASE_URL`
+to the Prisma migration process and restores its prior value afterward. The
+deployed API must receive only its runtime `DATABASE_URL`.
+
+**Linux production deployment:** `prisma.config.ts` reads `DATABASE_URL`.
+Securely provide `MIGRATION_DATABASE_URL` only to the migration shell, then
+temporarily override `DATABASE_URL` for the Prisma CLI:
+
+```bash
+DATABASE_URL="$MIGRATION_DATABASE_URL" ./node_modules/.bin/prisma migrate status
+DATABASE_URL="$MIGRATION_DATABASE_URL" ./node_modules/.bin/prisma migrate deploy
+```
+
+Run these commands from `backend/` after dependencies and Prisma Client are
+available. Do not place `MIGRATION_DATABASE_URL` in the backend runtime
+environment. Use `migrate deploy` for production; reserve `migrate dev` for
+local development.
 
 ## 10. Seed the database
 
@@ -173,7 +218,7 @@ This runs the Jest + Supertest suite (`tests/health.test.ts` and
 - deleting a game (and confirming the follow-up 404)
 
 **Note:** the tests connect to the real PostgreSQL database configured in
-`DATABASE_URL`, so run `npx prisma migrate dev` first.
+`DATABASE_URL`, so run `npm run prisma:migrate:dev` first.
 
 ## 14. Swagger documentation
 
@@ -272,10 +317,11 @@ not on that allowlist, so `npx prisma generate` still fails with a `403
 Forbidden` past the "Loaded Prisma config" step in this sandbox — this is
 unrelated to the schema/config changes above. As a result:
 
-- `npx prisma generate`, `npx prisma migrate dev`, `npm run prisma:seed`,
-  starting the server, hitting the live endpoints, and `npm test` were
-  **not** run end-to-end inside the sandbox, and their success is **not**
-  independently verified here.
+- `npx prisma generate`, the wrapper-based migration aliases
+  (`npm run prisma:migrate:dev`, `npm run prisma:migrate:deploy`, and
+  `npm run prisma:migrate:status`), `npm run prisma:seed`, starting the server,
+  hitting the live endpoints, and `npm test` were **not** run end-to-end inside
+  the sandbox, and their success is **not** independently verified here.
 - PostgreSQL itself *was* installed and confirmed running in the sandbox,
   and the `gaming_agent` database was created successfully — only the
   Prisma engine download was blocked.

@@ -24,11 +24,17 @@ function required(name: string, fallback?: string): string {
   return value;
 }
 
+const nodeEnv = process.env.NODE_ENV ?? "development";
+const isProduction = nodeEnv === "production";
+
 export const env = {
-  port: parseInt(process.env.PORT ?? "5000", 10),
-  nodeEnv: process.env.NODE_ENV ?? "development",
+  port: integerSetting("PORT", 5000),
+  host: process.env.HOST?.trim() || (isProduction ? "127.0.0.1" : undefined),
+  nodeEnv,
+  nodeEnvWasExplicitlySet:
+    process.env.NODE_ENV !== undefined || process.env.npm_lifecycle_event === "dev",
   databaseUrl: required("DATABASE_URL"),
-  isProduction: (process.env.NODE_ENV ?? "development") === "production",
+  isProduction,
 
   auth: {
     jwtSecret: process.env.JWT_SECRET,
@@ -59,10 +65,8 @@ export const env = {
     // provider can be added later without touching the service/controller.
     provider: process.env.AI_PROVIDER ?? "gemini",
     geminiApiKey: process.env.GEMINI_API_KEY,
-    // gemini-2.5-flash is Google's current stable, cost-effective
-    // general-purpose chat model — a good default for a conversational
-    // assistant. Configurable so it can be swapped without a code change.
-    geminiModel: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
+    // Configurable so the chat model can be changed without a code change.
+    geminiModel: process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
   },
 
   embedding: {
@@ -86,6 +90,7 @@ export const env = {
 
   vector: {
     qdrantUrl: process.env.QDRANT_URL ?? "http://localhost:6333",
+    qdrantApiKey: process.env.QDRANT_API_KEY,
     qdrantCollection: process.env.QDRANT_COLLECTION ?? "gaming_knowledge",
   },
 

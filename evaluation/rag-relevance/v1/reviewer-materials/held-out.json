@@ -1,0 +1,569 @@
+{
+  "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b",
+  "split": "held_out",
+  "access_policy": "Embargo until the relevance method and threshold are fixed; do not use for calibration.",
+  "queries": [
+    {
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "query_text": "How is Elden Ring’s story communicated to players?",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "query_text": "How do sorceries and incantations differ in the local notes?",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "query_text": "How does Dark Souls’ world layout reward exploration?",
+      "expected_game": [
+        "Dark Souls"
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "query_text": "What does the Dark Souls combat document say players need to learn to beat bosses reliably?",
+      "expected_game": [
+        "Dark Souls"
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "query_text": "Give me a step-by-step guide to defeating Malenia.",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "query_text": "Where can I find a particular Elden Ring weapon, and what are its stats for a current build?",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "query_text": "What does Shadow of the Erdtree add, and how do its bosses work?",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "query_text": "How do I defeat a Tears of the Kingdom boss, and where is its required gear?",
+      "expected_game": [
+        "The Legend of Zelda: Tears of the Kingdom"
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "query_text": "Compare Elden Ring and Baldur’s Gate 3 character builds and quest choices.",
+      "expected_game": [
+        "Elden Ring",
+        "Baldur’s Gate 3"
+      ]
+    },
+    {
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "query_text": "Where does Elden Ring place clues that help players piece together its story?",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "query_text": "Which magic school uses Intelligence, which uses Faith, and what catalyst is needed?",
+      "expected_game": [
+        "Elden Ring"
+      ]
+    },
+    {
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "query_text": "How do Lordran’s areas connect back to earlier routes and checkpoints?",
+      "expected_game": [
+        "Dark Souls"
+      ]
+    },
+    {
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "query_text": "What should I learn about a Dark Souls boss before I can beat it consistently?",
+      "expected_game": [
+        "Dark Souls"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "annotation_id": "CA-Q04-elden-ring-overview",
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q04-elden-ring-lore",
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q04-elden-ring-combat",
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q04-dark-souls-overview",
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q04-dark-souls-combat",
+      "query_id": "Q04",
+      "query_group_id": "Q04",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q07-elden-ring-overview",
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q07-elden-ring-lore",
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q07-elden-ring-combat",
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q07-dark-souls-overview",
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q07-dark-souls-combat",
+      "query_id": "Q07",
+      "query_group_id": "Q07",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q11-elden-ring-overview",
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q11-elden-ring-lore",
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q11-elden-ring-combat",
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q11-dark-souls-overview",
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q11-dark-souls-combat",
+      "query_id": "Q11",
+      "query_group_id": "Q11",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q15-elden-ring-overview",
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q15-elden-ring-lore",
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q15-elden-ring-combat",
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q15-dark-souls-overview",
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q15-dark-souls-combat",
+      "query_id": "Q15",
+      "query_group_id": "Q15",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q17-elden-ring-overview",
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q17-elden-ring-lore",
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q17-elden-ring-combat",
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q17-dark-souls-overview",
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q17-dark-souls-combat",
+      "query_id": "Q17",
+      "query_group_id": "Q17",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q19-elden-ring-overview",
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q19-elden-ring-lore",
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q19-elden-ring-combat",
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q19-dark-souls-overview",
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q19-dark-souls-combat",
+      "query_id": "Q19",
+      "query_group_id": "Q19",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q20-elden-ring-overview",
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q20-elden-ring-lore",
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q20-elden-ring-combat",
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q20-dark-souls-overview",
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q20-dark-souls-combat",
+      "query_id": "Q20",
+      "query_group_id": "Q20",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q22-elden-ring-overview",
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q22-elden-ring-lore",
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q22-elden-ring-combat",
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q22-dark-souls-overview",
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q22-dark-souls-combat",
+      "query_id": "Q22",
+      "query_group_id": "Q22",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q23-elden-ring-overview",
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q23-elden-ring-lore",
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q23-elden-ring-combat",
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q23-dark-souls-overview",
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-Q23-dark-souls-combat",
+      "query_id": "Q23",
+      "query_group_id": "Q23",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P04-elden-ring-overview",
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P04-elden-ring-lore",
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P04-elden-ring-combat",
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P04-dark-souls-overview",
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P04-dark-souls-combat",
+      "query_id": "P04",
+      "query_group_id": "Q04",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P07-elden-ring-overview",
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P07-elden-ring-lore",
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P07-elden-ring-combat",
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P07-dark-souls-overview",
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P07-dark-souls-combat",
+      "query_id": "P07",
+      "query_group_id": "Q07",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P09-elden-ring-overview",
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P09-elden-ring-lore",
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P09-elden-ring-combat",
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P09-dark-souls-overview",
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P09-dark-souls-combat",
+      "query_id": "P09",
+      "query_group_id": "Q11",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P11-elden-ring-overview",
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "document_id": "elden-ring-overview",
+      "chunk_id": "elden-ring-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P11-elden-ring-lore",
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "document_id": "elden-ring-lore",
+      "chunk_id": "elden-ring-lore-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P11-elden-ring-combat",
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "document_id": "elden-ring-combat",
+      "chunk_id": "elden-ring-combat-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P11-dark-souls-overview",
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "document_id": "dark-souls-overview",
+      "chunk_id": "dark-souls-overview-chunk-0"
+    },
+    {
+      "annotation_id": "CA-P11-dark-souls-combat",
+      "query_id": "P11",
+      "query_group_id": "Q15",
+      "document_id": "dark-souls-combat",
+      "chunk_id": "dark-souls-combat-chunk-0"
+    }
+  ]
+}

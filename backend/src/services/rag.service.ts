@@ -50,11 +50,17 @@ export const ragService = {
     return chunks;
   },
 
-  async search(input: SearchRequestInput): Promise<SearchResultItem[]> {
-    return searchService.search(input.query, {
+  async search(
+    input: SearchRequestInput,
+    signal?: AbortSignal
+  ): Promise<SearchResultItem[]> {
+    const options = {
       limit: input.limit,
       gameSlug: input.gameSlug,
       category: input.category,
-    });
+    };
+    return signal
+      ? searchService.search(input.query, options, signal)
+      : searchService.search(input.query, options);
   },
 };

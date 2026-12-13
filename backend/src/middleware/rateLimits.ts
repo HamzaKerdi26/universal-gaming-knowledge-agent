@@ -30,5 +30,5 @@ export const authLoginRateLimit = createRateLimiter({ limit: env.rateLimit.authL
 export const chatRateLimit = createRateLimiter({ limit: env.rateLimit.chatLimit, byUser: true });
 export const ragIngestRateLimit = createRateLimiter({ limit: env.rateLimit.ragIngestLimit, byUser: true });
 export const sourceImportRateLimit = createRateLimiter({ limit: env.rateLimit.sourceImportLimit, byUser: true });
-export const ragSearchRateLimit = createRateLimiter({ limit: env.rateLimit.ragSearchLimit });
-export const sourceSearchRateLimit = createRateLimiter({ limit: env.rateLimit.sourceSearchLimit });
+export const ragSearchRateLimit = createRateLimiter({ limit: env.rateLimit.ragSearchLimit, byUser: true });
+export const sourceSearchRateLimit = createRateLimiter({ limit: env.rateLimit.sourceSearchLimit, byUser: true });

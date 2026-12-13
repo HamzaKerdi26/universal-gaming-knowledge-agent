@@ -7,6 +7,7 @@ export interface ErrorResponse {
   success: false;
   error: {
     message: string;
+    code?: string;
     details?: unknown;
   };
 }

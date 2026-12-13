@@ -14,7 +14,7 @@ export interface McpTool<TInput = unknown> {
   readonly name: string;
   readonly description: string;
   readonly inputSchema: ZodType<TInput>;
-  execute(input: TInput): Promise<McpToolResult>;
+  execute(input: TInput, signal?: AbortSignal): Promise<McpToolResult>;
 }
 
 // What a tool returns. Structured, not free text — the agent/capability

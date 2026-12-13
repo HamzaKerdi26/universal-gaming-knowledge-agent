@@ -1,168 +1,618 @@
-// Verifies chat.service.ts's actual current responsibility (Phase 6):
-// conversation persistence and delegating to the agent — NOT RAG/LLM
-// internals, which moved to src/agent/ and are covered by
-// tests/agent/agent.service.test.ts and
-// tests/agent/capabilities/ragCapability.test.ts instead. Keeping both
-// sets of assertions in this file would just duplicate coverage across
-// two layers for the same behavior.
-//
-// Fully mocked (repositories, agentService) so it runs without a
-// generated Prisma client or a real Qdrant/Gemini connection — mirrors
-// the jest.mock pattern already used elsewhere in this project.
-
-const mockConversationCreate = jest.fn();
-const mockConversationFindByIdForUser = jest.fn();
-const mockMessageFindRecent = jest.fn();
-const mockMessageCreate = jest.fn();
+const mockFindSubmission = jest.fn();
+const mockCreateSubmission = jest.fn();
+const mockMarkExpired = jest.fn();
+const mockMarkIncomplete = jest.fn();
+const mockCompleteSubmission = jest.fn();
+const mockFindConversation = jest.fn();
+const mockFindRecent = jest.fn();
 const mockAgentRun = jest.fn();
+const mockAgentRunStreaming = jest.fn();
+const MockDuplicateChatSubmissionError = class extends Error {};
+
+jest.mock("../src/repositories/chatSubmission.repository", () => ({
+  chatSubmissionRepository: {
+    findByUserAndIdempotencyKey: (...args: unknown[]) => mockFindSubmission(...args),
+    createPendingWithUserMessage: (...args: unknown[]) => mockCreateSubmission(...args),
+    markExpiredIncomplete: (...args: unknown[]) => mockMarkExpired(...args),
+    markIncomplete: (...args: unknown[]) => mockMarkIncomplete(...args),
+    completePendingSubmission: (...args: unknown[]) => mockCompleteSubmission(...args),
+  },
+  DuplicateChatSubmissionError: MockDuplicateChatSubmissionError,
+}));
 
 jest.mock("../src/repositories/conversation.repository", () => ({
   conversationRepository: {
-    create: (...args: unknown[]) => mockConversationCreate(...args),
-    findByIdForUser: (...args: unknown[]) => mockConversationFindByIdForUser(...args),
+    findByIdForUser: (...args: unknown[]) => mockFindConversation(...args),
   },
 }));
 
 jest.mock("../src/repositories/message.repository", () => ({
   messageRepository: {
-    findRecentByConversationId: (...args: unknown[]) => mockMessageFindRecent(...args),
-    create: (...args: unknown[]) => mockMessageCreate(...args),
+    findRecentByConversationId: (...args: unknown[]) => mockFindRecent(...args),
   },
 }));
 
 jest.mock("../src/agent/agent.service", () => ({
-  agentService: { run: (...args: unknown[]) => mockAgentRun(...args) },
+  agentService: {
+    run: (...args: unknown[]) => mockAgentRun(...args),
+    runStreaming: (...args: unknown[]) => mockAgentRunStreaming(...args),
+  },
 }));
 
-import { chatService } from "../src/services/chat.service";
+import { createHash } from "node:crypto";
+import {
+  ChatServiceError,
+  chatService,
+} from "../src/services/chat.service";
+import type { ChatSubmissionWithRelations } from "../src/repositories/chatSubmission.repository";
 import { NotFoundError } from "../src/utils/AppError";
 
 const USER_ID = "user-owner";
+const CONVERSATION_ID = "10000000-0000-4000-8000-000000000001";
+const SUBMISSION_ID = "20000000-0000-4000-8000-000000000001";
+const KEY = "30000000-0000-4000-8000-000000000001";
+const NOW = new Date("2026-12-13T13:28:00.000Z");
 
-describe("chatService.sendMessage — agent delegation (Phase 6)", () => {
+function requestHash(message: string, conversationId?: string): string {
+  return createHash("sha256")
+    .update(JSON.stringify({ message, conversationId: conversationId ?? null }))
+    .digest("hex");
+}
+
+function makeSubmission(
+  status: "pending" | "completed" | "incomplete" = "pending",
+  options: {
+    hash?: string;
+    key?: string;
+    leaseExpiresAt?: Date;
+    content?: string;
+    metadata?: unknown;
+  } = {}
+): ChatSubmissionWithRelations {
+  const createdAt = new Date(NOW);
+  const conversation = {
+    id: CONVERSATION_ID,
+    userId: USER_ID,
+    title: null,
+    createdAt,
+    updatedAt: createdAt,
+  };
+  const userMessage = {
+    id: "40000000-0000-4000-8000-000000000001",
+    conversationId: CONVERSATION_ID,
+    role: "user" as const,
+    content: "How does combat work?",
+    metadata: null,
+    createdAt,
+  };
+  const assistantMessage =
+    status === "completed"
+      ? {
+          id: "50000000-0000-4000-8000-000000000001",
+          conversationId: CONVERSATION_ID,
+          role: "assistant" as const,
+          content: options.content ?? "A stored answer.",
+          metadata:
+            options.metadata ??
+            {
+              version: 1,
+              provider: "gemini",
+              model: "gemini-test",
+              knowledge: { status: "skipped", sources: [] },
+              toolsUsed: [],
+            },
+          createdAt,
+        }
+      : null;
+
+  return {
+    id: SUBMISSION_ID,
+    userId: USER_ID,
+    idempotencyKey: options.key ?? KEY,
+    requestHash: options.hash ?? requestHash("How does combat work?"),
+    conversationId: CONVERSATION_ID,
+    userMessageId: userMessage.id,
+    assistantMessageId: assistantMessage?.id ?? null,
+    status,
+    leaseExpiresAt: options.leaseExpiresAt ?? new Date(NOW.getTime() + 60_000),
+    createdAt,
+    updatedAt: createdAt,
+    conversation,
+    userMessage,
+    assistantMessage,
+  } as ChatSubmissionWithRelations;
+}
+
+function makeAgentResult(overrides: Record<string, unknown> = {}) {
+  return {
+    message: "A grounded reply.",
+    model: "gemini-test",
+    provider: "gemini",
+    context: {
+      decision: { capabilities: [], reason: "n/a" },
+      capabilityResults: [],
+    },
+    ...overrides,
+  };
+}
+
+describe("chat submission lifecycle", () => {
+  let currentSubmission: ChatSubmissionWithRelations | null;
+
   beforeEach(() => {
     jest.clearAllMocks();
-    mockConversationCreate.mockResolvedValue({ id: "conv-1", userId: USER_ID });
-    mockConversationFindByIdForUser.mockReset();
-    mockMessageFindRecent.mockResolvedValue([]);
-    mockMessageCreate.mockResolvedValue({});
-    mockAgentRun.mockResolvedValue({
-      message: "A reply.",
-      model: "gemini-2.5-flash",
-      provider: "gemini",
-      context: { decision: { capabilities: [], reason: "n/a" }, capabilityResults: [] },
+    jest.useRealTimers();
+    currentSubmission = null;
+    mockFindSubmission.mockImplementation(async () => currentSubmission);
+    mockCreateSubmission.mockImplementation(async (input) => {
+      currentSubmission = makeSubmission("pending", {
+        hash: input.requestHash,
+        key: input.idempotencyKey,
+        leaseExpiresAt: input.leaseExpiresAt,
+      });
+      return currentSubmission;
+    });
+    mockMarkExpired.mockImplementation(async () => {
+      if (currentSubmission) {
+        currentSubmission = {
+          ...currentSubmission,
+          status: "incomplete",
+        };
+        return true;
+      }
+      return false;
+    });
+    mockMarkIncomplete.mockImplementation(async () => {
+      if (currentSubmission) {
+        currentSubmission = {
+          ...currentSubmission,
+          status: "incomplete",
+          assistantMessageId: null,
+          assistantMessage: null,
+        };
+        return true;
+      }
+      return false;
+    });
+    mockCompleteSubmission.mockImplementation(async (input) => {
+      const pending = currentSubmission ?? makeSubmission();
+      const completed = {
+        ...pending,
+        status: "completed" as const,
+        assistantMessageId: "50000000-0000-4000-8000-000000000001",
+        assistantMessage: {
+          id: "50000000-0000-4000-8000-000000000001",
+          conversationId: pending.conversationId,
+          role: "assistant" as const,
+          content: input.assistantContent,
+          metadata: input.metadata,
+          createdAt: input.completedAt,
+        },
+      } as ChatSubmissionWithRelations;
+      currentSubmission = completed;
+      return { kind: "completed", submission: completed };
+    });
+    mockFindConversation.mockImplementation(async (id, userId) =>
+      id === CONVERSATION_ID && userId === USER_ID
+        ? makeSubmission().conversation
+        : null
+    );
+    mockFindRecent.mockResolvedValue([]);
+    mockAgentRun.mockResolvedValue(makeAgentResult());
+    mockAgentRunStreaming.mockImplementation(async (_input, onChunk) => {
+      await onChunk("A grounded reply.");
+      return makeAgentResult();
     });
   });
 
-  it("persists the user's message BEFORE calling the agent, and calls the agent with it", async () => {
-    const callOrder: string[] = [];
-    mockMessageCreate.mockImplementation(async (_conversationId, role) => {
-      if (role === "user") callOrder.push("persist-user");
-      return {};
-    });
-    mockAgentRun.mockImplementation(async () => {
-      callOrder.push("agent-run");
-      return {
-        message: "A reply.",
-        model: "gemini-2.5-flash",
-        provider: "gemini",
-        context: { decision: { capabilities: [], reason: "n/a" }, capabilityResults: [] },
-      };
-    });
+  it("creates a normalized pending submission and persists assistant provenance atomically", async () => {
+    const upperConversationId = CONVERSATION_ID.toUpperCase();
+    const outcome = await chatService.sendMessage(
+      { message: "  How does combat work?  ", conversationId: upperConversationId },
+      USER_ID,
+      { idempotencyKey: KEY }
+    );
 
-    await chatService.sendMessage({ message: "How does combat work in Elden Ring?" }, USER_ID);
-    expect(callOrder).toEqual(["persist-user", "agent-run"]);
-    expect(mockConversationCreate).toHaveBeenCalledWith(USER_ID);
-    expect(mockAgentRun).toHaveBeenCalledWith({
-      message: "How does combat work in Elden Ring?",
-      history: [],
-    });
-  });
-
-  it("persists the original message, never anything agent/RAG-augmented", async () => {
-    await chatService.sendMessage({ message: "Tell me about the lore" }, USER_ID);
-
-    const userMessageCall = mockMessageCreate.mock.calls.find((c) => c[1] === "user");
-    expect(userMessageCall?.[2]).toBe("Tell me about the lore");
-    expect(userMessageCall?.[2]).not.toContain("RETRIEVED GAMING KNOWLEDGE");
-  });
-
-  it("loads and passes prior conversation history to the agent", async () => {
-    mockMessageFindRecent.mockResolvedValue([
-      { role: "user", content: "Hi" },
-      { role: "assistant", content: "Hello!" },
-    ]);
-
-    await chatService.sendMessage({ message: "Follow up question" }, USER_ID);
-
-    expect(mockAgentRun).toHaveBeenCalledWith({
-      message: "Follow up question",
-      history: [
-        { role: "user", content: "Hi" },
-        { role: "assistant", content: "Hello!" },
-      ],
+    expect(mockCreateSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: USER_ID,
+        idempotencyKey: KEY,
+        conversationId: CONVERSATION_ID,
+        userMessageContent: "How does combat work?",
+        requestHash: requestHash("How does combat work?", CONVERSATION_ID),
+      })
+    );
+    expect(mockAgentRun).toHaveBeenCalledWith(
+      { message: "How does combat work?", history: [] },
+      expect.any(AbortSignal)
+    );
+    expect(mockCompleteSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: USER_ID,
+        submissionId: SUBMISSION_ID,
+        assistantContent: "A grounded reply.",
+        metadata: expect.objectContaining({
+          version: 1,
+          provider: "gemini",
+          model: "gemini-test",
+          knowledge: { status: "skipped", sources: [] },
+          toolsUsed: [],
+        }),
+      })
+    );
+    expect(outcome).toMatchObject({
+      kind: "completed",
+      replayed: false,
+      data: {
+        message: "A grounded reply.",
+        conversationId: CONVERSATION_ID,
+      },
     });
   });
 
-  it("persists the agent's reply and returns the agent's message/model/provider", async () => {
-    mockAgentRun.mockResolvedValue({
-      message: "The maximum level is...",
-      model: "gemini-2.5-flash",
-      provider: "gemini",
-      context: { decision: { capabilities: ["rag-search"], reason: "n/a" }, capabilityResults: [] },
+  it("keeps document and chunk identifiers in persisted provenance and bounds the response excerpt", async () => {
+    mockAgentRun.mockResolvedValue(
+      makeAgentResult({
+        context: {
+          decision: { capabilities: ["rag-search"], reason: "knowledge question" },
+          capabilityResults: [
+            {
+              capability: "rag-search",
+              succeeded: true,
+              sources: [
+                {
+                  documentId: "elden-ring-combat",
+                  chunkId: "combat-chunk-3",
+                  title: "Combat",
+                  gameSlug: "elden-ring",
+                  category: "combat",
+                  score: 0.91,
+                  chunkIndex: 3,
+                  content: "x".repeat(450),
+                },
+              ],
+            },
+          ],
+        },
+      })
+    );
+
+    const outcome = await chatService.sendMessage(
+      { message: "How does combat work?" },
+      USER_ID,
+      { idempotencyKey: KEY }
+    );
+
+    const persistedMetadata = mockCompleteSubmission.mock.calls[0][0].metadata;
+    expect(persistedMetadata.knowledge.sources[0]).toMatchObject({
+      documentId: "elden-ring-combat",
+      chunkId: "combat-chunk-3",
+      excerpt: "x".repeat(400),
     });
-
-    const result = await chatService.sendMessage({ message: "What is the max level?" }, USER_ID);
-
-    expect(result).toEqual({
-      message: "The maximum level is...",
-      model: "gemini-2.5-flash",
-      provider: "gemini",
-      conversationId: "conv-1",
+    expect(outcome).toMatchObject({
+      kind: "completed",
+      data: {
+        knowledge: {
+          status: "retrieved",
+          sources: [{ content: "x".repeat(400), chunkIndex: 3 }],
+        },
+      },
     });
-
-    const assistantMessageCall = mockMessageCreate.mock.calls.find((c) => c[1] === "assistant");
-    expect(assistantMessageCall?.[2]).toBe("The maximum level is...");
   });
 
-  it("resolves an existing conversation by id instead of creating a new one", async () => {
-    mockConversationFindByIdForUser.mockResolvedValue({ id: "existing-conv", userId: USER_ID });
+  it("replays a completed submission without calling the agent again", async () => {
+    currentSubmission = makeSubmission("completed", {
+      hash: requestHash("How does combat work?"),
+    });
 
-    const result = await chatService.sendMessage({
-      message: "Hello",
-      conversationId: "existing-conv",
-    }, USER_ID);
+    const outcome = await chatService.sendMessage(
+      { message: "How does combat work?" },
+      USER_ID,
+      { idempotencyKey: KEY }
+    );
 
-    expect(mockConversationCreate).not.toHaveBeenCalled();
-    expect(mockConversationFindByIdForUser).toHaveBeenCalledWith("existing-conv", USER_ID);
-    expect(result.conversationId).toBe("existing-conv");
-  });
-
-  it("does not read or message a conversation owned by another user", async () => {
-    mockConversationFindByIdForUser.mockResolvedValue(null);
-
-    await expect(
-      chatService.sendMessage({ message: "Private follow-up", conversationId: "other-conv" }, "user-other")
-    ).rejects.toBeInstanceOf(NotFoundError);
-
-    expect(mockConversationFindByIdForUser).toHaveBeenCalledWith("other-conv", "user-other");
-    expect(mockMessageFindRecent).not.toHaveBeenCalled();
-    expect(mockMessageCreate).not.toHaveBeenCalled();
+    expect(outcome).toMatchObject({
+      kind: "completed",
+      replayed: true,
+      data: { message: "A stored answer." },
+    });
+    expect(mockCreateSubmission).not.toHaveBeenCalled();
     expect(mockAgentRun).not.toHaveBeenCalled();
   });
 
-  it("persists both turns when two requests concurrently target the same owned conversation", async () => {
-    mockConversationFindByIdForUser.mockResolvedValue({ id: "shared-conv", userId: USER_ID });
-    mockMessageFindRecent.mockResolvedValue([]);
+  it("rejects reuse of a key when normalized request content differs", async () => {
+    currentSubmission = makeSubmission("completed", {
+      hash: requestHash("How does combat work?"),
+    });
 
-    await Promise.all([
-      chatService.sendMessage({ message: "first concurrent turn", conversationId: "shared-conv" }, USER_ID),
-      chatService.sendMessage({ message: "second concurrent turn", conversationId: "shared-conv" }, USER_ID),
+    await expect(
+      chatService.sendMessage(
+        { message: "A different question" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).rejects.toMatchObject({
+      code: "CHAT_IDEMPOTENCY_CONFLICT",
+      statusCode: 409,
+    });
+    expect(mockAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("allows only one generation for concurrent duplicate requests", async () => {
+    let creates = 0;
+    let lookups = 0;
+    mockFindSubmission.mockImplementation(async () => {
+      lookups += 1;
+      return lookups <= 2 ? null : currentSubmission;
+    });
+    mockCreateSubmission.mockImplementation(async (input) => {
+      creates += 1;
+      if (creates > 1) throw new MockDuplicateChatSubmissionError();
+      currentSubmission = makeSubmission("pending", {
+        hash: input.requestHash,
+        key: input.idempotencyKey,
+        leaseExpiresAt: input.leaseExpiresAt,
+      });
+      return currentSubmission;
+    });
+
+    const outcomes = await Promise.all([
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      ),
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      ),
     ]);
 
-    const roles = mockMessageCreate.mock.calls.map((call) => call[1]);
-    expect(roles.filter((role) => role === "user")).toHaveLength(2);
-    expect(roles.filter((role) => role === "assistant")).toHaveLength(2);
-    expect(mockAgentRun).toHaveBeenCalledTimes(2);
+    expect(mockAgentRun).toHaveBeenCalledTimes(1);
+    expect(mockCreateSubmission).toHaveBeenCalledTimes(2);
+    expect(outcomes.every((outcome) => outcome.kind === "completed" || outcome.kind === "in_progress"))
+      .toBe(true);
+  });
+
+  it("returns an explicit in-progress outcome for a live pending submission", async () => {
+    currentSubmission = makeSubmission("pending", {
+      hash: requestHash("How does combat work?"),
+      leaseExpiresAt: new Date(Date.now() + 30_000),
+    });
+
+    await expect(
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).resolves.toMatchObject({
+      kind: "in_progress",
+      submissionId: SUBMISSION_ID,
+      conversationId: CONVERSATION_ID,
+    });
+    expect(mockAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("conditionally marks an expired pending submission incomplete", async () => {
+    currentSubmission = makeSubmission("pending", {
+      hash: requestHash("How does combat work?"),
+      leaseExpiresAt: new Date(Date.now() - 1_000),
+    });
+
+    await expect(
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).resolves.toMatchObject({ kind: "incomplete" });
+    expect(mockMarkExpired).toHaveBeenCalledWith(
+      USER_ID,
+      KEY,
+      expect.any(Date)
+    );
+    expect(mockAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("returns incomplete for an existing terminal submission", async () => {
+    currentSubmission = makeSubmission("incomplete", {
+      hash: requestHash("How does combat work?"),
+    });
+
+    await expect(
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).resolves.toMatchObject({ kind: "incomplete" });
+    expect(mockAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("preserves authenticated ownership scoping on submission lookup", async () => {
+    currentSubmission = null;
+    await chatService.sendMessage(
+      { message: "How does combat work?" },
+      "different-user",
+      { idempotencyKey: KEY }
+    );
+    expect(mockFindSubmission).toHaveBeenCalledWith("different-user", KEY);
+    expect(mockCreateSubmission).toHaveBeenCalledWith(
+      expect.objectContaining({ userId: "different-user" })
+    );
+  });
+
+  it("uses the same lifecycle for SSE and emits accepted/chunks only for new work", async () => {
+    const onAccepted = jest.fn();
+    const onChunk = jest.fn();
+    const outcome = await chatService.sendMessage(
+      { message: "How does combat work?" },
+      USER_ID,
+      {
+        idempotencyKey: KEY,
+        signal: new AbortController().signal,
+        streaming: { onAccepted, onChunk },
+      }
+    );
+
+    expect(onAccepted).toHaveBeenCalledWith(CONVERSATION_ID);
+    expect(onChunk).toHaveBeenCalledWith("A grounded reply.");
+    expect(outcome).toMatchObject({ kind: "completed", replayed: false });
+    expect(mockCompleteSubmission).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns stored content through SSE replay without invoking the agent", async () => {
+    currentSubmission = makeSubmission("completed", {
+      hash: requestHash("How does combat work?"),
+    });
+    const onAccepted = jest.fn();
+
+    const outcome = await chatService.sendMessage(
+      { message: "How does combat work?" },
+      USER_ID,
+      { idempotencyKey: KEY, streaming: { onAccepted, onChunk: jest.fn() } }
+    );
+
+    expect(onAccepted).toHaveBeenCalledWith(CONVERSATION_ID);
+    expect(outcome).toMatchObject({ kind: "completed", replayed: true });
+    expect(mockAgentRunStreaming).not.toHaveBeenCalled();
+  });
+
+  it("marks a submission incomplete when persistence fails after generation", async () => {
+    mockCompleteSubmission.mockRejectedValue(new Error("transaction failed"));
+    mockMarkIncomplete.mockImplementation(async () => {
+      currentSubmission = makeSubmission("incomplete", {
+        hash: requestHash("How does combat work?"),
+      });
+      return true;
+    });
+
+    await expect(
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).rejects.toMatchObject({
+      code: "CHAT_SUBMISSION_INCOMPLETE",
+    });
+    expect(mockMarkIncomplete).toHaveBeenCalledWith(
+      USER_ID,
+      SUBMISSION_ID,
+      expect.any(Date)
+    );
+  });
+
+  it("does not persist invalid provenance and returns a controlled incomplete error", async () => {
+    mockAgentRun.mockResolvedValue(
+      makeAgentResult({
+        context: {
+          decision: { capabilities: ["rag-search"], reason: "retrieval" },
+          capabilityResults: [
+            {
+              capability: "rag-search",
+              succeeded: true,
+              sources: [
+                {
+                  documentId: "doc",
+                  chunkId: "chunk",
+                  title: "Title",
+                  gameSlug: "slug",
+                  score: Number.NaN,
+                  chunkIndex: 0,
+                  content: "excerpt",
+                },
+              ],
+            },
+          ],
+        },
+      })
+    );
+
+    await expect(
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).rejects.toMatchObject({ code: "CHAT_SUBMISSION_INCOMPLETE" });
+    expect(mockCompleteSubmission).not.toHaveBeenCalled();
+    expect(mockMarkIncomplete).toHaveBeenCalledTimes(1);
+  });
+
+  it("aborts agent execution at the request budget and never completes the submission", async () => {
+    jest.useFakeTimers();
+    let agentStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      agentStarted = resolve;
+    });
+    mockAgentRun.mockImplementation((_input, signal: AbortSignal) =>
+      {
+        agentStarted();
+        return new Promise((_resolve, reject) => {
+          signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+        });
+      }
+    );
+    mockMarkIncomplete.mockImplementation(async () => {
+      currentSubmission = makeSubmission("incomplete", {
+        hash: requestHash("How does combat work?"),
+      });
+      return true;
+    });
+
+    const pending = chatService.sendMessage(
+      { message: "How does combat work?" },
+      USER_ID,
+      { idempotencyKey: KEY }
+    );
+    const assertion = expect(pending).rejects.toMatchObject({
+      code: "CHAT_SUBMISSION_INCOMPLETE",
+    });
+    await started;
+    await jest.advanceTimersByTimeAsync(60_000);
+
+    await assertion;
+    expect(mockCompleteSubmission).not.toHaveBeenCalled();
+    expect(mockMarkIncomplete).toHaveBeenCalledTimes(1);
+    jest.useRealTimers();
+  });
+
+  it("does not create a submission for a conversation owned by another user", async () => {
+    mockFindConversation.mockResolvedValue(null);
+
+    await expect(
+      chatService.sendMessage(
+        { message: "Private follow-up", conversationId: CONVERSATION_ID },
+        "different-user",
+        { idempotencyKey: KEY }
+      )
+    ).rejects.toBeInstanceOf(NotFoundError);
+
+    expect(mockFindRecent).not.toHaveBeenCalled();
+    expect(mockCreateSubmission).not.toHaveBeenCalled();
+    expect(mockAgentRun).not.toHaveBeenCalled();
+  });
+
+  it("reports a typed error when failure state cannot be persisted", async () => {
+    mockAgentRun.mockRejectedValue(new Error("provider failure"));
+    mockMarkIncomplete.mockRejectedValue(new Error("database failure"));
+
+    await expect(
+      chatService.sendMessage(
+        { message: "How does combat work?" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).rejects.toBeInstanceOf(ChatServiceError);
+    await expect(
+      chatService.sendMessage(
+        { message: "A separate question" },
+        USER_ID,
+        { idempotencyKey: KEY }
+      )
+    ).rejects.toMatchObject({ code: "CHAT_IDEMPOTENCY_CONFLICT" });
   });
 });

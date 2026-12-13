@@ -1,6 +1,7 @@
 import { searchService } from "../../../src/rag/search/search.service";
 import { vectorStore } from "../../../src/rag/store/vectorStore";
 import { getEmbeddingProvider } from "../../../src/services/ai";
+import { logger } from "../../../src/utils/logger";
 
 jest.mock("../../../src/rag/store/vectorStore", () => ({
   vectorStore: {
@@ -25,6 +26,10 @@ function makeFakeProvider(queryVector: number[]) {
 describe("searchService.search", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it("embeds the query with RETRIEVAL_QUERY task type and searches with it", async () => {
@@ -106,5 +111,39 @@ describe("searchService.search", () => {
     const results = await searchService.search("no matches for this");
 
     expect(results).toEqual([]);
+  });
+
+  it("logs Qdrant search duration on success and failure", async () => {
+    const infoSpy = jest.spyOn(logger, "info").mockImplementation(() => undefined);
+    const provider = makeFakeProvider([0.1]);
+    (getEmbeddingProvider as jest.Mock).mockReturnValue(provider);
+
+    await searchService.search("query");
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "qdrant_search",
+        durationMs: expect.any(Number),
+        success: true,
+      })
+    );
+
+    infoSpy.mockRestore();
+    const warningSpy = jest.spyOn(logger, "warn").mockImplementation(() => undefined);
+    const failure = new Error("private qdrant failure detail");
+    (vectorStore.search as jest.Mock).mockRejectedValueOnce(failure);
+
+    await expect(searchService.search("query")).rejects.toBe(failure);
+
+    expect(warningSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "qdrant_search",
+        durationMs: expect.any(Number),
+        success: false,
+      })
+    );
+    expect(JSON.stringify(warningSpy.mock.calls)).not.toContain(failure.message);
   });
 });

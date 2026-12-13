@@ -27,13 +27,23 @@ export const getGameInfoTool: McpTool<GetGameInfoInput> = {
     "Retrieves structured information about a specific game from our database, looked up by slug or title.",
   inputSchema,
 
-  async execute(input) {
+  async execute(input, signal) {
     const game = input.slug
-      ? await gameRepository.findBySlug(input.slug)
-      : await gameRepository.findByTitle(input.title as string);
+      ? signal
+        ? await gameRepository.findBySlugForMcp(input.slug, signal)
+        : await gameRepository.findBySlugForMcp(input.slug)
+      : input.title
+        ? signal
+          ? await gameRepository.findByTitleForMcp(input.title, signal)
+          : await gameRepository.findByTitleForMcp(input.title)
+        : null;
 
     if (!game) {
-      const identifier = input.slug ? `slug "${input.slug}"` : `title "${input.title}"`;
+      const identifier = input.slug
+        ? `slug "${input.slug}"`
+        : input.title
+          ? `title "${input.title}"`
+          : "the supplied identifier";
       return {
         success: false,
         error: `No game found matching ${identifier}.`,

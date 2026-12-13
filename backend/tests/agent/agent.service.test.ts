@@ -36,6 +36,10 @@ describe("agentService.run", () => {
     mockGenerateReply.mockResolvedValue({ content: "A reply.", model: "gemini-2.5-flash" });
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it("1. processes a gaming knowledge question end-to-end", async () => {
     mockRagSearch.mockResolvedValue([
       {
@@ -204,6 +208,38 @@ describe("agentService.run", () => {
     } finally {
       infoSpy.mockRestore();
     }
+  });
+
+  it("records total agent duration on success and failure without exposing error details", async () => {
+    const infoSpy = jest.spyOn(logger, "info").mockImplementation(() => undefined);
+
+    await agentService.run({ message: "thanks", history: [] });
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "agent_execution",
+        durationMs: expect.any(Number),
+        success: true,
+      })
+    );
+
+    infoSpy.mockRestore();
+    const warningSpy = jest.spyOn(logger, "warn").mockImplementation(() => undefined);
+    const failure = new Error("private provider error detail");
+    mockGenerateReply.mockRejectedValueOnce(failure);
+
+    await expect(agentService.run({ message: "thanks", history: [] })).rejects.toBe(failure);
+
+    expect(warningSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "agent_execution",
+        durationMs: expect.any(Number),
+        success: false,
+      })
+    );
+    expect(JSON.stringify(warningSpy.mock.calls)).not.toContain(failure.message);
   });
 
   it("10. selects the mcp-tools capability for a structured database-info request, not RAG", async () => {

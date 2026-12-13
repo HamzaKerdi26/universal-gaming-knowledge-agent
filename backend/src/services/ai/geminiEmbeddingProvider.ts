@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import { logger } from "../../utils/logger";
+import { withStageTiming } from "../../utils/stageTiming";
 import { withAbortableTimeout, TimeoutError } from "../../utils/withTimeout";
 import {
   EmbeddingProvider,
@@ -26,26 +26,40 @@ export class GeminiEmbeddingProvider implements EmbeddingProvider {
     this.client = new GoogleGenAI({ apiKey });
   }
 
-  async embedText(text: string, taskType?: EmbeddingTaskType): Promise<number[]> {
-    const [vector] = await this.embedTexts([text], taskType);
+  async embedText(
+    text: string,
+    taskType?: EmbeddingTaskType,
+    signal?: AbortSignal
+  ): Promise<number[]> {
+    const [vector] = await this.embedTexts([text], taskType, signal);
     return vector;
   }
 
-  async embedTexts(texts: string[], taskType?: EmbeddingTaskType): Promise<number[][]> {
+  async embedTexts(
+    texts: string[],
+    taskType?: EmbeddingTaskType,
+    signal?: AbortSignal
+  ): Promise<number[][]> {
     if (texts.length === 0) return [];
 
-    const results: number[][] = [];
-    for (let i = 0; i < texts.length; i += BATCH_SIZE) {
-      const batch = texts.slice(i, i + BATCH_SIZE);
-      const batchVectors = await this.embedBatch(batch, taskType);
-      results.push(...batchVectors);
-    }
-    return results;
+    return withStageTiming("embedding", async () => {
+      const results: number[][] = [];
+      for (let i = 0; i < texts.length; i += BATCH_SIZE) {
+        if (signal?.aborted) {
+          throw signal.reason ?? new Error("Request aborted");
+        }
+        const batch = texts.slice(i, i + BATCH_SIZE);
+        const batchVectors = await this.embedBatch(batch, taskType, signal);
+        results.push(...batchVectors);
+      }
+      return results;
+    });
   }
 
   private async embedBatch(
     texts: string[],
-    taskType?: EmbeddingTaskType
+    taskType?: EmbeddingTaskType,
+    signal?: AbortSignal
   ): Promise<number[][]> {
     try {
       const response = await withAbortableTimeout(
@@ -58,7 +72,8 @@ export class GeminiEmbeddingProvider implements EmbeddingProvider {
             abortSignal,
           },
         }),
-        REQUEST_TIMEOUT_MS
+        REQUEST_TIMEOUT_MS,
+        signal
       );
 
       const embeddings = response.embeddings;
@@ -84,10 +99,7 @@ export class GeminiEmbeddingProvider implements EmbeddingProvider {
       });
     } catch (err) {
       if (err instanceof EmbeddingProviderError) throw err;
-
-      logger.error("Gemini embedding request failed", {
-        message: err instanceof Error ? err.message : String(err),
-      });
+      if (signal?.aborted) throw err;
 
       if (err instanceof TimeoutError) {
         throw new EmbeddingProviderError(

@@ -45,6 +45,12 @@ describe("WikipediaSource", () => {
           sourceUrl: "https://en.wikipedia.org/wiki/Elden_Ring%3A_Shadow_of_the_Erdtree",
         },
       ]);
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({
+          headers: { "User-Agent": "UGA/1.00 (Universal Gaming Knowledge Agent)" },
+        })
+      );
     });
 
     it("returns an empty array when the response has no search results", async () => {

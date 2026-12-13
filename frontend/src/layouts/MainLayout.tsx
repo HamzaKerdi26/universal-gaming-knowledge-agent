@@ -9,7 +9,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <footer className="app-footer">
-        <p>Universal Gaming Knowledge Agent &mdash; Phase 2 (Frontend)</p>
+        <p><span>UGA</span> &middot; A field guide to the worlds you play.</p>
       </footer>
     </div>
   );

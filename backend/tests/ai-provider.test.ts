@@ -9,7 +9,7 @@ describe("AI provider factory", () => {
 
   it("throws a 503 LLMProviderError when GEMINI_API_KEY is missing", async () => {
     jest.doMock("../src/config/env", () => ({
-      env: { ai: { provider: "gemini", geminiApiKey: undefined, geminiModel: "gemini-2.5-flash" } },
+      env: { ai: { provider: "gemini", geminiApiKey: undefined, geminiModel: "gemini-3.5-flash-lite" } },
     }));
 
     const { getLLMProvider } = await import("../src/services/ai");
@@ -43,7 +43,7 @@ describe("AI provider factory", () => {
 
   it("constructs a GeminiProvider when an API key is configured", async () => {
     jest.doMock("../src/config/env", () => ({
-      env: { ai: { provider: "gemini", geminiApiKey: "fake-key-for-construction-only", geminiModel: "gemini-2.5-flash" } },
+      env: { ai: { provider: "gemini", geminiApiKey: "fake-key-for-construction-only", geminiModel: "gemini-3.5-flash-lite" } },
     }));
 
     const { getLLMProvider } = await import("../src/services/ai");

@@ -20,8 +20,8 @@ export interface EmbeddingProvider {
   // collection is created with this exact size — never guessed.
   readonly dimensions: number;
 
-  embedText(text: string, taskType?: EmbeddingTaskType): Promise<number[]>;
-  embedTexts(texts: string[], taskType?: EmbeddingTaskType): Promise<number[][]>;
+  embedText(text: string, taskType?: EmbeddingTaskType, signal?: AbortSignal): Promise<number[]>;
+  embedTexts(texts: string[], taskType?: EmbeddingTaskType, signal?: AbortSignal): Promise<number[][]>;
 }
 
 // Extends the project's existing AppError so it flows through the same

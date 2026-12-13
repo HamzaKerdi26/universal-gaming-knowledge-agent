@@ -1,0 +1,171 @@
+{
+  "schema_version": "uga.rag-scenarios/v1",
+  "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b",
+  "scenario_count": 11,
+  "scenarios": [
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "HN01",
+      "parent_query_id": "Q05",
+      "query_group_id": "Q05",
+      "scenario_kind": "hard_negative",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"The Elden Ring combat passage directly supports its stamina question.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"The similar stamina concept is from the wrong game for this query.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "Compare similar stamina concepts across games. Dark Souls combat must not be accepted as evidence for an Elden Ring-specific stamina query.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "HN02",
+      "parent_query_id": "Q13",
+      "query_group_id": "Q13",
+      "scenario_kind": "hard_negative",
+      "expected_document_chunk_candidates": [
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"The Dark Souls combat passage directly connects equipment load to roll speed and distance.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Elden Ring dodge references do not support the Dark Souls-specific equipment-load claim.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "A similar dodge topic across games is a wrong-game negative: Elden Ring combat evidence does not support Dark Souls equipment-load mechanics.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "HN03",
+      "parent_query_id": "Q10",
+      "query_group_id": "Q10",
+      "scenario_kind": "hard_negative",
+      "expected_document_chunk_candidates": [
+        {"document_id":"dark-souls-overview","chunk_id":"dark-souls-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"The Dark Souls overview describes the First Flame ending choices.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-lore","chunk_id":"elden-ring-lore-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Elden Ring lore does not support Dark Souls ending choices.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "Both sources discuss major world events, but only the Dark Souls overview supports Dark Souls ending choices.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "HN04",
+      "parent_query_id": "Q08",
+      "query_group_id": "Q08",
+      "scenario_kind": "hard_negative",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"The Elden Ring combat passage describes Spirit Ashes and restricted summoning zones.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Dark Souls boss arenas do not support Spirit Ash availability.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "Dark Souls boss-arena material is not evidence about Elden Ring Spirit Ash availability.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "HN05",
+      "parent_query_id": "Q11",
+      "query_group_id": "Q11",
+      "scenario_kind": "hard_negative",
+      "expected_document_chunk_candidates": [
+        {"document_id":"dark-souls-overview","chunk_id":"dark-souls-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"The Dark Souls overview describes Lordran’s interconnected areas and shortcuts.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-overview","chunk_id":"elden-ring-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"The passage describes Elden Ring, not Lordran’s Dark Souls layout.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "The Elden Ring overview is a similar world-structure concept but irrelevant to a Dark Souls-only Lordran question; it can support Q16’s explicit comparison.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "MX01",
+      "parent_query_id": "Q06",
+      "query_group_id": "Q06",
+      "scenario_kind": "mixed_relevance",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"Directly describes Ashes of War effects.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-lore","chunk_id":"elden-ring-lore-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"match","evidence_sufficiency":"insufficient","explanation":"Lore does not cover weapon Ashes of War.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Wrong-game combat passage; it contains no Elden Ring Ashes of War evidence.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "The Ashes of War passage is useful; lore and wrong-game combat passages do not support this weapon-specific question.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "MX02",
+      "parent_query_id": "Q09",
+      "query_group_id": "Q09",
+      "scenario_kind": "mixed_relevance",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Relevant","game_match":"match","evidence_sufficiency":"sufficient","explanation":"Directly describes Elden Ring boss aggression and the response of mobile builds and dodging.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-overview","chunk_id":"elden-ring-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Partially relevant","game_match":"match","evidence_sufficiency":"insufficient","explanation":"Broad combat characterization only; it lacks the boss-specific detail.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-lore","chunk_id":"elden-ring-lore-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"match","evidence_sufficiency":"insufficient","explanation":"Lore presentation does not support boss behavior.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Wrong-game boss evidence for this Elden Ring-specific query.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "ER-C directly describes boss behavior; ER-O is only broad combat context; ER-L and DS-C do not support the Elden Ring boss-specific query.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "MX03",
+      "parent_query_id": "Q17",
+      "query_group_id": "Q17",
+      "scenario_kind": "mixed_relevance",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Partially relevant","game_match":"match","evidence_sufficiency":"insufficient","explanation":"Generic Elden Ring boss behavior is related but contains no Malenia-specific phases or strategy.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Dark Souls boss material does not answer a Malenia-specific request.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "ER-C provides only generic boss behavior and is insufficient for a step-by-step Malenia guide; DS-C is irrelevant and no candidate supplies Malenia-specific steps.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "MX04",
+      "parent_query_id": "Q23",
+      "query_group_id": "Q23",
+      "scenario_kind": "mixed_relevance",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Partially relevant","game_match":"match","evidence_sufficiency":"insufficient","explanation":"General Elden Ring build information supports only one side of the comparison.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-overview","chunk_id":"dark-souls-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Dark Souls is not part of the requested comparison.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"Dark Souls is not part of the requested comparison.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": ["Baldur’s Gate 3"],
+      "explanation": "The corpus has some general Elden Ring build context but no Baldur’s Gate 3 source. Do not treat the comparison as answerable from one side alone.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "MX05",
+      "parent_query_id": "Q21",
+      "query_group_id": "Q21",
+      "scenario_kind": "mixed_relevance",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-overview","chunk_id":"elden-ring-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"No Skyrim-specific evidence exists in this corpus.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-lore","chunk_id":"elden-ring-lore-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"No Skyrim-specific evidence exists in this corpus.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"No Skyrim-specific evidence exists in this corpus.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-overview","chunk_id":"dark-souls-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"No Skyrim-specific evidence exists in this corpus.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Irrelevant","game_match":"mismatch","evidence_sufficiency":"insufficient","explanation":"No Skyrim-specific evidence exists in this corpus.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": ["Skyrim"],
+      "explanation": "No local passage covers Skyrim faction questlines or their effects on endings.",
+      "status": "unreviewed_expectation"
+    },
+    {
+      "schema_version": "uga.rag-scenario/v1",
+      "scenario_id": "MX06",
+      "parent_query_id": "Q24",
+      "query_group_id": "Q24",
+      "scenario_kind": "mixed_relevance",
+      "expected_document_chunk_candidates": [
+        {"document_id":"elden-ring-overview","chunk_id":"elden-ring-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Unknown / insufficient evidence","game_match":"unknown","evidence_sufficiency":"not_assessed","explanation":"The intended game and build criteria are unknown; relevance cannot be judged.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-lore","chunk_id":"elden-ring-lore-chunk-0","expected_seed_labels":{"passage_relevance":"Unknown / insufficient evidence","game_match":"unknown","evidence_sufficiency":"not_assessed","explanation":"The intended game and build criteria are unknown; relevance cannot be judged.","status":"unreviewed_expectation"}},
+        {"document_id":"elden-ring-combat","chunk_id":"elden-ring-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Unknown / insufficient evidence","game_match":"unknown","evidence_sufficiency":"not_assessed","explanation":"The intended game and build criteria are unknown; relevance cannot be judged.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-overview","chunk_id":"dark-souls-overview-chunk-0","expected_seed_labels":{"passage_relevance":"Unknown / insufficient evidence","game_match":"unknown","evidence_sufficiency":"not_assessed","explanation":"The intended game and build criteria are unknown; relevance cannot be judged.","status":"unreviewed_expectation"}},
+        {"document_id":"dark-souls-combat","chunk_id":"dark-souls-combat-chunk-0","expected_seed_labels":{"passage_relevance":"Unknown / insufficient evidence","game_match":"unknown","evidence_sufficiency":"not_assessed","explanation":"The intended game and build criteria are unknown; relevance cannot be judged.","status":"unreviewed_expectation"}}
+      ],
+      "unavailable_expected_games": [],
+      "explanation": "The query does not specify a game or build criteria. Keep all passage relevance labels Unknown / insufficient evidence until clarified.",
+      "status": "unreviewed_expectation"
+    }
+  ]
+}

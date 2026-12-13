@@ -42,6 +42,8 @@ dataSourceRouter.get("/", dataSourceController.list);
  *   get:
  *     summary: Search a specific data source
  *     tags: [DataSources]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: source
@@ -93,9 +95,12 @@ dataSourceRouter.get("/", dataSourceController.list);
  *               $ref: '#/components/schemas/ErrorResponse'
  *       429:
  *         description: Source search rate limit exceeded
+ *       401:
+ *         description: Authentication required
  */
 dataSourceRouter.get(
   "/:source/search",
+  requireAuth,
   sourceSearchRateLimit,
   validate(sourceParamSchema, "params"),
   validate(searchQuerySchema, "query"),

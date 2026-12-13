@@ -5,10 +5,15 @@ jest.mock("../../../src/services/rag.service", () => ({
 }));
 
 import { ragCapability } from "../../../src/agent/capabilities/ragCapability";
+import { logger } from "../../../src/utils/logger";
 
 describe("ragCapability", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it("has the expected capability name", () => {
@@ -49,6 +54,15 @@ describe("ragCapability", () => {
     expect(result.context).toContain("Category: combat");
     expect(result.context).toContain("Title: Elden Ring Combat");
     expect(result.context).toContain("Combat is stamina-driven and deliberate.");
+    expect(result.sources).toEqual([
+      expect.objectContaining({
+        title: "Elden Ring Combat",
+        gameSlug: "elden-ring",
+        category: "combat",
+        content: "Combat is stamina-driven and deliberate.",
+        score: 0.91,
+      }),
+    ]);
   });
 
   it("succeeds with undefined context when there are no results", async () => {
@@ -102,5 +116,33 @@ describe("ragCapability", () => {
     expect(result.context?.indexOf("[Source 1]")).toBeLessThan(
       result.context?.indexOf("[Source 2]") ?? -1
     );
+  });
+
+  it("records context construction timing without logging passage content", async () => {
+    const infoSpy = jest.spyOn(logger, "info").mockImplementation(() => undefined);
+    const privateContent = "private-passage-content";
+    mockRagSearch.mockResolvedValue([
+      {
+        score: 0.9,
+        chunkId: "c1",
+        documentId: "d1",
+        gameSlug: "elden-ring",
+        title: "Test passage",
+        content: privateContent,
+        chunkIndex: 0,
+      },
+    ]);
+
+    await ragCapability.execute({ message: "question", history: [] });
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "Pipeline stage completed",
+      expect.objectContaining({
+        stage: "context_construction",
+        durationMs: expect.any(Number),
+        success: true,
+      })
+    );
+    expect(JSON.stringify(infoSpy.mock.calls)).not.toContain(privateContent);
   });
 });

@@ -34,6 +34,7 @@ export const errorHandler = (
     success: false,
     error: {
       message,
+      ...("code" in err && typeof err.code === "string" ? { code: err.code } : {}),
       ...(details ? { details } : {}),
     },
   };

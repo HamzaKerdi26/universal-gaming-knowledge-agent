@@ -9,7 +9,14 @@ let client: QdrantClient | null = null;
 // error when a RAG ingest/search request actually needs it.
 export function getQdrantClient(): QdrantClient {
   if (!client) {
-    client = new QdrantClient({ url: env.vector.qdrantUrl });
+    const options = {
+      url: env.vector.qdrantUrl,
+      timeout: 8,
+      ...(env.vector.qdrantApiKey
+        ? { apiKey: env.vector.qdrantApiKey }
+        : {}),
+    };
+    client = new QdrantClient(options);
   }
   return client;
 }

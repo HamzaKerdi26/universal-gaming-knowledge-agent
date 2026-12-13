@@ -86,6 +86,16 @@ describe("mcpRegistry", () => {
       expect(result).toEqual({ success: true, data: { echoed: "hi" } });
     });
 
+    it("propagates the caller's abort signal into a registered tool", async () => {
+      const execute = jest.fn().mockResolvedValue({ success: true });
+      mcpRegistry.register(makeFakeTool({ execute }));
+      const signal = new AbortController().signal;
+
+      await mcpRegistry.execute("fake-tool", { name: "hi" }, signal);
+
+      expect(execute).toHaveBeenCalledWith({ name: "hi" }, signal);
+    });
+
     it("returns a controlled failure (does not throw) when the tool's execute() rejects", async () => {
       const execute = jest.fn().mockRejectedValue(new Error("boom"));
       mcpRegistry.register(makeFakeTool({ execute }));

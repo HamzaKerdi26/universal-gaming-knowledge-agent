@@ -81,6 +81,8 @@ ragRouter.post(
  *   get:
  *     summary: Preview the chunks produced for a previously ingested document
  *     tags: [RAG]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: documentId
@@ -111,9 +113,15 @@ ragRouter.post(
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
+ *       401:
+ *         description: Authentication required
+ *       403:
+ *         description: Administrator access required
  */
 ragRouter.get(
   "/documents/:documentId/chunks",
+  requireAuth,
+  requireAdmin,
   validate(documentIdParamSchema, "params"),
   ragController.getChunks
 );
@@ -124,6 +132,8 @@ ragRouter.get(
  *   post:
  *     summary: Search previously ingested knowledge by semantic similarity
  *     tags: [RAG]
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -199,9 +209,12 @@ ragRouter.get(
  *               $ref: '#/components/schemas/ErrorResponse'
  *       429:
  *         description: RAG search rate limit exceeded
+ *       401:
+ *         description: Authentication required
  */
 ragRouter.post(
   "/search",
+  requireAuth,
   ragSearchRateLimit,
   validate(searchRequestSchema, "body"),
   ragController.search

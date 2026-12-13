@@ -1,5 +1,6 @@
 import { vectorStore } from "../store/vectorStore";
 import { getEmbeddingProvider } from "../../services/ai";
+import { withStageTiming } from "../../utils/stageTiming";
 import { SearchOptions, SearchResultItem } from "./types";
 
 const DEFAULT_LIMIT = 5;
@@ -9,15 +10,33 @@ const DEFAULT_LIMIT = 5;
 // Deliberately just retrieval — it does not call the LLM or build a
 // prompt. Wiring retrieval into the chat flow is a later phase.
 export const searchService = {
-  async search(query: string, options: SearchOptions = {}): Promise<SearchResultItem[]> {
+  async search(
+    query: string,
+    options: SearchOptions = {},
+    signal?: AbortSignal
+  ): Promise<SearchResultItem[]> {
     const provider = getEmbeddingProvider();
-    const queryVector = await provider.embedText(query, "RETRIEVAL_QUERY");
+    const queryVector = signal
+      ? await provider.embedText(query, "RETRIEVAL_QUERY", signal)
+      : await provider.embedText(query, "RETRIEVAL_QUERY");
 
-    const matches = await vectorStore.search(queryVector, {
-      limit: options.limit ?? DEFAULT_LIMIT,
-      gameSlug: options.gameSlug,
-      category: options.category,
-    });
+    const matches = await withStageTiming("qdrant_search", () =>
+      signal
+        ? vectorStore.search(
+            queryVector,
+            {
+              limit: options.limit ?? DEFAULT_LIMIT,
+              gameSlug: options.gameSlug,
+              category: options.category,
+            },
+            signal
+          )
+        : vectorStore.search(queryVector, {
+            limit: options.limit ?? DEFAULT_LIMIT,
+            gameSlug: options.gameSlug,
+            category: options.category,
+          })
+    );
 
     return matches.map((match) => ({
       score: match.score,

@@ -11,23 +11,24 @@ export function Navbar() {
     <header className="navbar">
       <div className="navbar-inner">
         <NavLink to="/" className="navbar-brand">
-          <span className="navbar-brand-icon" aria-hidden="true">
-            &#9670;
+          <span className="navbar-brand-icon" aria-hidden="true">UGA</span>
+          <span className="navbar-brand-copy">
+            <strong>Gaming Atlas</strong>
+            <small>Universal Gaming Knowledge Agent</small>
           </span>
-          Universal Gaming Knowledge Agent
         </NavLink>
-        <nav className="navbar-links">
+        <nav className="navbar-links" aria-label="Primary navigation">
           <NavLink to="/" className={navLinkClass} end>
-            Dashboard
+            Home
           </NavLink>
-          <NavLink to="/games" className={navLinkClass}>
-            Games
+          <NavLink to="/games" className={navLinkClass} end>
+            Library
           </NavLink>
           <NavLink to="/games/new" className={navLinkClass}>
             Add Game
           </NavLink>
           <NavLink to="/chat" className={navLinkClass}>
-            Chat
+            Agent
           </NavLink>
         </nav>
         <div className="navbar-account">

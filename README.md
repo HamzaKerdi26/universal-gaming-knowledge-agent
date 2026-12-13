@@ -13,7 +13,7 @@ build on top of this exact project — see the roadmap in `backend/README.md`.
 
 ## Quick start (both apps)
 
-You need Node.js 18+, npm, and a running PostgreSQL 14+ instance.
+You need Node.js `^22.12.0 || >=24.0.0`, npm, and a running PostgreSQL 14+ instance.
 
 **1. Backend**
 
@@ -22,7 +22,7 @@ cd backend
 npm install
 cp .env.example .env        # edit DATABASE_URL, and add your GEMINI_API_KEY for chat
 npx prisma generate
-npx prisma migrate dev
+npx prisma migrate dev         # local development only
 npm run prisma:seed
 npm run dev                 # http://localhost:5000
 ```
@@ -39,6 +39,10 @@ npm run dev                 # http://localhost:5173
 Open `http://localhost:5173` — the dashboard, games list, create/edit/
 delete flows, and the new Chat page all talk to the backend at
 `http://localhost:5000/api`.
+
+For production, use `prisma migrate deploy` with the migration-only credential;
+see the Linux deployment instructions in `backend/README.md`. Do not use
+`migrate dev` in production.
 
 Full backend details (migrations, seed data, Swagger, tests, architecture,
 environment limitations from development) are in **`backend/README.md`**.
@@ -95,6 +99,11 @@ VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
 `.env` is git-ignored and was not packaged in this ZIP.
+
+**Vercel deployment:** Set the Vercel project root to `frontend`. Configure
+`VITE_API_BASE_URL` as a build-time project environment variable, matching the
+public HTTPS API URL and ending in `/api` (for example,
+`https://api.example.com/api`).
 
 ## Backend changes made for Phase 2
 
@@ -256,15 +265,9 @@ summarization, etc.) are future phases.
 
 ## Gemini configuration
 
-**Model:** `gemini-2.5-flash` (default, configurable via `GEMINI_MODEL`).
-As of this writing, Google's Gemini lineup has two live generations —
-the newer, pricier Gemini 3.x "Flash" line (tuned heavily toward coding
-and agentic workflows) and the Gemini 2.5 line, which is more established
-at a lower cost. For a general conversational gaming assistant with no
-agentic tool-calling in this phase, `gemini-2.5-flash` is the more
-cost-appropriate, proven default; a newer or different model can be
-substituted at any time by changing `GEMINI_MODEL` in `.env` — no code
-change needed.
+**Model:** `gemini-3.5-flash-lite` (default, configurable via `GEMINI_MODEL`).
+The chat model can be overridden by setting `GEMINI_MODEL` in `.env`;
+embedding configuration is separate and is not affected by this setting.
 
 **SDK:** `@google/genai` — Google's current official, unified Gen AI SDK
 for Node.js/TypeScript (the older `@google/generative-ai` package is
@@ -275,7 +278,7 @@ deprecated).
 ```env
 AI_PROVIDER=gemini
 GEMINI_API_KEY=your-gemini-api-key-here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Get an API key from [Google AI Studio](https://aistudio.google.com/).
@@ -843,7 +846,7 @@ collection is always created with whatever size the active provider
 reports, never a hardcoded guess.
 
 **Embedding is a separate model from chat.** `GEMINI_MODEL`
-(`gemini-2.5-flash`, Phase 3) generates conversational text;
+(`gemini-3.5-flash-lite`) generates conversational text;
 `EMBEDDING_MODEL` (`gemini-embedding-001`) only produces vectors. They
 share `GEMINI_API_KEY` (same Gemini account) but are configured, cached,
 and invoked completely independently — `src/services/ai/index.ts` has
@@ -1001,6 +1004,7 @@ Before running `npm run rag:ingest` or `npm run dev`:
    ```bash
    curl -X POST http://localhost:5000/api/rag/search \
      -H "Content-Type: application/json" \
+     -H "Authorization: Bearer <access-token>" \
      -d '{"query": "test"}'
    # Expected: {"success":false,"error":{"message":"No knowledge has been ingested yet — run ingestion before searching."}}
    ```
@@ -1025,7 +1029,15 @@ After ingestion (`npm run rag:ingest`), semantic search will return results with
 ```bash
 curl -X POST http://localhost:5000/api/rag/search \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <access-token>" \
   -d '{"query": "How does combat work in Elden Ring?", "limit": 5, "gameSlug": "elden-ring"}'
+```
+
+Data-source searches are also protected:
+
+```bash
+curl "http://localhost:5000/api/sources/wikipedia/search?q=Elden%20Ring" \
+  -H "Authorization: Bearer <access-token>"
 ```
 
 Documented in Swagger at `/api/docs` under the "RAG" tag, alongside the
@@ -1071,13 +1083,14 @@ cd backend
 npm install
 cp .env.example .env        # fill in GEMINI_API_KEY; QDRANT_* defaults work with the setup above
 npx prisma generate
-npx prisma migrate dev
+npx prisma migrate dev         # local development only
 npm run dev                 # in one terminal
 
 npm run rag:ingest          # in another terminal — embeds + upserts the sample dataset into Qdrant
 
 curl -X POST http://localhost:5000/api/rag/search \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <access-token>" \
   -d '{"query": "How does combat work in Elden Ring?", "gameSlug": "elden-ring"}'
 ```
 

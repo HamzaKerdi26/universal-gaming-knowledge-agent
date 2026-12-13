@@ -1,0 +1,97 @@
+{
+  "schema_version": "uga.rag-corpus-snapshot/v1",
+  "snapshot_id": "uga-local-knowledge-9a4da07aea716f7b",
+  "created_at": "2026-11-29T12:17:09.981+02:00",
+  "status": "local_manifest_generated",
+  "source_working_directory": "backend",
+  "source_root_relative_to_working_directory": "data/knowledge",
+  "source_path_rule": "path.relative(process.cwd(), canonicalFilePath), as used by MarkdownLoader",
+  "source_document_count": 5,
+  "expected_chunk_count": 5,
+  "document_manifest_order": [
+    "elden-ring-overview",
+    "elden-ring-lore",
+    "elden-ring-combat",
+    "dark-souls-overview",
+    "dark-souls-combat"
+  ],
+  "manifest_fingerprint": "9A4DA07AEA716F7B4C4F9CA89437EEDBCD76020530640BCE9C5058467BA2EE94",
+  "normalization": {
+    "implementation": "backend/src/rag/processors/normalizer.ts::normalizeText",
+    "rules": [
+      "Replace CRLF and CR line endings with LF.",
+      "Remove trailing spaces and tabs from each line.",
+      "Collapse runs of two or more blank lines to one blank line.",
+      "Trim leading and trailing whitespace from the complete document."
+    ]
+  },
+  "chunking": {
+    "implementation": "backend/src/rag/chunkers/chunker.ts::chunkText and chunkDocument",
+    "configuration_source": "defaults; no options or environment overrides supplied",
+    "chunk_size_words": 1000,
+    "overlap_words": 150,
+    "paragraph_split_rule": "split on blank-line boundaries, trim each paragraph, discard empty paragraphs",
+    "oversized_paragraph_rule": "split into whitespace-delimited word groups of at most chunkSize",
+    "packing_rule": "greedily pack paragraphs; carry trailing overlap words into the next chunk",
+    "token_count_method": "text.split(/\\s+/).filter(Boolean).length",
+    "local_chunk_id_rule": "`${documentId}-chunk-${zeroBasedChunkIndex}`"
+  },
+  "qdrant": {
+    "connection_performed": false,
+    "indexing_status": "not_verified",
+    "point_ids_computed": false,
+    "point_id_implementation_reference": "backend/src/rag/vector/pointId.ts derives UUIDv5 from `${documentId}::${chunkIndex}` and a fixed namespace; no point ID is recorded here."
+  },
+  "source_documents": [
+    {
+      "document_id": "elden-ring-overview",
+      "source_path": "data/knowledge/elden-ring/overview.md",
+      "source_file_size_bytes": 1224,
+      "source_file_sha256": "88F0119D8816BB1773FBAC77CC784449F32281A69C8D444FEFE2DD201CE2CBA5",
+      "normalized_document_sha256": "E0376E6105326E894C8FD4086AEB48EAFCBE25C55A6A95D3085EF2CD49D57C52",
+      "chunk_ids": [
+        "elden-ring-overview-chunk-0"
+      ]
+    },
+    {
+      "document_id": "elden-ring-lore",
+      "source_path": "data/knowledge/elden-ring/lore.md",
+      "source_file_size_bytes": 1361,
+      "source_file_sha256": "43690C235DA01555BE242E76A034824D302CB716F19FA326807C87979197E09D",
+      "normalized_document_sha256": "FD1F6E76349F88331706A27326E76D21720EE2F792AE83F9D4831FC9D50DC0B5",
+      "chunk_ids": [
+        "elden-ring-lore-chunk-0"
+      ]
+    },
+    {
+      "document_id": "elden-ring-combat",
+      "source_path": "data/knowledge/elden-ring/combat.md",
+      "source_file_size_bytes": 1551,
+      "source_file_sha256": "20DB10957CBB9050D1195539467D811F67BDFCA2194C3EFE7BF0396D727E24B9",
+      "normalized_document_sha256": "3F7B014920A7B9B2F572B1CE7CE450684A166F480F97045D93F79440058A88CC",
+      "chunk_ids": [
+        "elden-ring-combat-chunk-0"
+      ]
+    },
+    {
+      "document_id": "dark-souls-overview",
+      "source_path": "data/knowledge/dark-souls/overview.md",
+      "source_file_size_bytes": 1389,
+      "source_file_sha256": "0B215A89B8CCCD93CB3688D0605802C8B91E98D17AFE061AF308DAD1B96C1567",
+      "normalized_document_sha256": "2E921FCF45352DE709335371E32FF41B19D7111C2BD6011147D4A7943D9842BA",
+      "chunk_ids": [
+        "dark-souls-overview-chunk-0"
+      ]
+    },
+    {
+      "document_id": "dark-souls-combat",
+      "source_path": "data/knowledge/dark-souls/combat.md",
+      "source_file_size_bytes": 1286,
+      "source_file_sha256": "9793783EC99AE646EC7EA97A9A18254397C259E2E4C35FB8AECC954412FFEBED",
+      "normalized_document_sha256": "0EFBCDB88A2F925A4CE7CB29467490D25E7EFA73DF403DEA0B3FE496A932CA06",
+      "chunk_ids": [
+        "dark-souls-combat-chunk-0"
+      ]
+    }
+  ]
+}

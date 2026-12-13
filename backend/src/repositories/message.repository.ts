@@ -5,6 +5,8 @@ import { prisma } from "../config/prisma";
 // don't grow unbounded as a conversation gets long. Real memory/retrieval
 // strategies are a later phase — this is intentionally simple for now.
 const MAX_HISTORY_MESSAGES = 20;
+const CHAT_DB_MAX_WAIT_MS = 2_000;
+const CHAT_DB_TRANSACTION_TIMEOUT_MS = 10_000;
 
 export const messageRepository = {
   async findPageByConversationId(
@@ -25,14 +27,17 @@ export const messageRepository = {
     return { items, totalCount };
   },
 
-  findRecentByConversationId(conversationId: string): Promise<Message[]> {
-    return prisma.message
-      .findMany({
-        where: { conversationId },
-        orderBy: { createdAt: "desc" },
-        take: MAX_HISTORY_MESSAGES,
-      })
-      .then((messages: Message[]) => messages.reverse());
+  async findRecentByConversationId(conversationId: string): Promise<Message[]> {
+    const messages = await prisma.$transaction(
+      (transaction) =>
+        transaction.message.findMany({
+          where: { conversationId },
+          orderBy: { createdAt: "desc" },
+          take: MAX_HISTORY_MESSAGES,
+        }),
+      { maxWait: CHAT_DB_MAX_WAIT_MS, timeout: CHAT_DB_TRANSACTION_TIMEOUT_MS }
+    );
+    return messages.reverse();
   },
 
   create(conversationId: string, role: MessageRole, content: string): Promise<Message> {

@@ -46,7 +46,8 @@ export function AuthPage({ mode, initialError }: AuthPageProps) {
   return (
     <main className="auth-page">
       <section className="card auth-card" aria-labelledby="auth-heading">
-        <div className="auth-brand-mark" aria-hidden="true">◇</div>
+        <div className="auth-brand-mark" aria-hidden="true">UGA</div>
+        <p className="eyebrow auth-eyebrow">GAMING ATLAS</p>
         <h1 id="auth-heading">{isRegistration ? "Create your account" : "Welcome back"}</h1>
         <p className="muted auth-intro">
           {isRegistration ? "Join the gaming knowledge community." : "Sign in to continue to your game library and conversations."}

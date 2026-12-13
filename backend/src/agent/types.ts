@@ -1,4 +1,5 @@
-import { ChatTurn } from "../services/ai/llmProvider";
+import type { SearchResultItem } from "../rag/search/types";
+import type { ChatTurn } from "../services/ai/llmProvider";
 
 // What the caller (chat.service.ts) hands to the agent for one turn.
 // Deliberately minimal — the agent doesn't need to know about
@@ -7,6 +8,7 @@ import { ChatTurn } from "../services/ai/llmProvider";
 export interface AgentInput {
   message: string;
   history: ChatTurn[];
+  signal?: AbortSignal;
 }
 
 // Identifies an available capability. Adding a new capability later
@@ -30,6 +32,11 @@ export type CapabilityName = "rag-search" | "mcp-tools";
 export interface CapabilityResult {
   capability: CapabilityName;
   succeeded: boolean;
+  sources?: SearchResultItem[];
+  tool?: {
+    name: string;
+    succeeded: boolean;
+  };
   // Text this capability contributes to the LLM prompt (e.g. formatted
   // retrieved chunks). Undefined when the capability ran successfully but
   // found nothing useful — that's different from failure.
@@ -57,10 +64,8 @@ export interface AgentDecision {
   reason: string;
 }
 
-// Everything the agent gathered before calling the LLM — kept internally
-// available (e.g. for logging or future debugging endpoints) but not
-// part of the public /api/chat response shape, which only exposes
-// message/model/provider/conversationId as before.
+// Internal orchestration data. The chat response exposes only sanitized
+// provenance fields derived from these results, never raw capability errors.
 export interface AgentContext {
   decision: AgentDecision;
   capabilityResults: CapabilityResult[];

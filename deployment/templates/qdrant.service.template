@@ -1,0 +1,27 @@
+# Template only. Replace every __PLACEHOLDER__ before installing as a unit.
+[Unit]
+Description=Qdrant vector database
+After=local-fs.target network-online.target
+Wants=network-online.target
+RequiresMountsFor=__QDRANT_STORAGE_PATH__ __QDRANT_SNAPSHOTS_PATH__
+
+[Service]
+Type=simple
+User=__QDRANT_SERVICE_USER__
+Group=__QDRANT_SERVICE_GROUP__
+WorkingDirectory=__QDRANT_WORKING_DIRECTORY__
+# Root-owned protected file; it must set a non-empty QDRANT__SERVICE__API_KEY.
+# Qdrant treats an empty API key as unset.
+EnvironmentFile=__QDRANT_SECRET_ENV_FILE__
+ExecStart=__QDRANT_EXECUTABLE__ --config-path __QDRANT_CONFIG_FILE__
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# Restrict writes to the exact absolute paths configured in qdrant.yaml.template.
+ReadWritePaths=__QDRANT_STORAGE_PATH__ __QDRANT_SNAPSHOTS_PATH__
+
+[Install]
+WantedBy=multi-user.target

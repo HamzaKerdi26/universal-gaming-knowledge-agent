@@ -6,6 +6,7 @@ import { VectorPoint } from "../../../src/rag/vector/types";
 function makeFakeClient(overrides: Partial<Record<string, jest.Mock>> = {}) {
   return {
     getCollections: jest.fn().mockResolvedValue({ collections: [] }),
+    getCollection: jest.fn(),
     createCollection: jest.fn().mockResolvedValue(true),
     upsert: jest.fn().mockResolvedValue({ status: "completed" }),
     query: jest.fn().mockResolvedValue({ points: [] }),
@@ -39,11 +40,52 @@ describe("qdrantService", () => {
         getCollections: jest
           .fn()
           .mockResolvedValue({ collections: [{ name: "gaming_knowledge" }] }),
+        getCollection: jest.fn().mockResolvedValue({
+          config: { params: { vectors: { size: 768, distance: "Cosine" } } },
+        }),
       });
       setQdrantClientForTesting(fakeClient as never);
 
       await qdrantService.ensureCollection(768);
 
+      expect(fakeClient.createCollection).not.toHaveBeenCalled();
+      expect(fakeClient.getCollection).toHaveBeenCalledWith("gaming_knowledge");
+    });
+
+    it("rejects an existing collection with mismatched dimensions", async () => {
+      const fakeClient = makeFakeClient({
+        getCollections: jest
+          .fn()
+          .mockResolvedValue({ collections: [{ name: "gaming_knowledge" }] }),
+        getCollection: jest.fn().mockResolvedValue({
+          config: { params: { vectors: { size: 1536, distance: "Cosine" } } },
+        }),
+      });
+      setQdrantClientForTesting(fakeClient as never);
+
+      await expect(qdrantService.ensureCollection(768)).rejects.toBeInstanceOf(QdrantError);
+      await expect(qdrantService.ensureCollection(768)).rejects.toMatchObject({
+        statusCode: 500,
+        message: expect.stringMatching(/1536.*768|uses 1536-dimensional/),
+      });
+      expect(fakeClient.createCollection).not.toHaveBeenCalled();
+    });
+
+    it("rejects an existing collection with a non-Cosine distance metric", async () => {
+      const fakeClient = makeFakeClient({
+        getCollections: jest
+          .fn()
+          .mockResolvedValue({ collections: [{ name: "gaming_knowledge" }] }),
+        getCollection: jest.fn().mockResolvedValue({
+          config: { params: { vectors: { size: 768, distance: "Euclid" } } },
+        }),
+      });
+      setQdrantClientForTesting(fakeClient as never);
+
+      await expect(qdrantService.ensureCollection(768)).rejects.toMatchObject({
+        statusCode: 500,
+        message: expect.stringMatching(/Euclid.*Cosine/),
+      });
       expect(fakeClient.createCollection).not.toHaveBeenCalled();
     });
 
@@ -158,6 +200,21 @@ describe("qdrantService", () => {
       const [, queryArgs] = fakeClient.query.mock.calls[0];
       expect(queryArgs.query).toEqual([0.1, 0.2]);
       expect(queryArgs.limit).toBe(3);
+      expect(queryArgs.timeout).toBe(8);
+    });
+
+    it("does not start Qdrant work when the request is already aborted", async () => {
+      const fakeClient = makeFakeClient();
+      setQdrantClientForTesting(fakeClient as never);
+      const controller = new AbortController();
+      const reason = new Error("request cancelled");
+      controller.abort(reason);
+
+      await expect(
+        qdrantService.searchPoints([0.1, 0.2], {}, controller.signal)
+      ).rejects.toBe(reason);
+      expect(fakeClient.getCollections).not.toHaveBeenCalled();
+      expect(fakeClient.query).not.toHaveBeenCalled();
     });
 
     it("builds a metadata filter when gameSlug/category are provided", async () => {

@@ -1,0 +1,106 @@
+{
+  "schema_version": "uga.rag-source-manifest/v1",
+  "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b",
+  "documents": [
+    {
+      "schema_version": "uga.rag-source-document/v1",
+      "document_id": "elden-ring-overview",
+      "source_path": "data/knowledge/elden-ring/overview.md",
+      "source_path_base": "backend working directory (process.cwd())",
+      "source_file_size_bytes": 1224,
+      "source_file_sha256": "88F0119D8816BB1773FBAC77CC784449F32281A69C8D444FEFE2DD201CE2CBA5",
+      "game_slug": "elden-ring",
+      "category": "overview",
+      "extracted_title": "Elden Ring",
+      "source_type": "file",
+      "expected_chunk_ids": [
+        "elden-ring-overview-chunk-0"
+      ],
+      "chunk_count": 1,
+      "normalized_document_word_count": 196,
+      "normalized_document_sha256": "E0376E6105326E894C8FD4086AEB48EAFCBE25C55A6A95D3085EF2CD49D57C52",
+      "normalized_sha256_encoding": "UTF-8 bytes; uppercase hexadecimal",
+      "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b"
+    },
+    {
+      "schema_version": "uga.rag-source-document/v1",
+      "document_id": "elden-ring-lore",
+      "source_path": "data/knowledge/elden-ring/lore.md",
+      "source_path_base": "backend working directory (process.cwd())",
+      "source_file_size_bytes": 1361,
+      "source_file_sha256": "43690C235DA01555BE242E76A034824D302CB716F19FA326807C87979197E09D",
+      "game_slug": "elden-ring",
+      "category": "lore",
+      "extracted_title": "Elden Ring Lore",
+      "source_type": "file",
+      "expected_chunk_ids": [
+        "elden-ring-lore-chunk-0"
+      ],
+      "chunk_count": 1,
+      "normalized_document_word_count": 223,
+      "normalized_document_sha256": "FD1F6E76349F88331706A27326E76D21720EE2F792AE83F9D4831FC9D50DC0B5",
+      "normalized_sha256_encoding": "UTF-8 bytes; uppercase hexadecimal",
+      "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b"
+    },
+    {
+      "schema_version": "uga.rag-source-document/v1",
+      "document_id": "elden-ring-combat",
+      "source_path": "data/knowledge/elden-ring/combat.md",
+      "source_path_base": "backend working directory (process.cwd())",
+      "source_file_size_bytes": 1551,
+      "source_file_sha256": "20DB10957CBB9050D1195539467D811F67BDFCA2194C3EFE7BF0396D727E24B9",
+      "game_slug": "elden-ring",
+      "category": "combat",
+      "extracted_title": "Elden Ring Combat",
+      "source_type": "file",
+      "expected_chunk_ids": [
+        "elden-ring-combat-chunk-0"
+      ],
+      "chunk_count": 1,
+      "normalized_document_word_count": 245,
+      "normalized_document_sha256": "3F7B014920A7B9B2F572B1CE7CE450684A166F480F97045D93F79440058A88CC",
+      "normalized_sha256_encoding": "UTF-8 bytes; uppercase hexadecimal",
+      "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b"
+    },
+    {
+      "schema_version": "uga.rag-source-document/v1",
+      "document_id": "dark-souls-overview",
+      "source_path": "data/knowledge/dark-souls/overview.md",
+      "source_path_base": "backend working directory (process.cwd())",
+      "source_file_size_bytes": 1389,
+      "source_file_sha256": "0B215A89B8CCCD93CB3688D0605802C8B91E98D17AFE061AF308DAD1B96C1567",
+      "game_slug": "dark-souls",
+      "category": "overview",
+      "extracted_title": "Dark Souls",
+      "source_type": "file",
+      "expected_chunk_ids": [
+        "dark-souls-overview-chunk-0"
+      ],
+      "chunk_count": 1,
+      "normalized_document_word_count": 228,
+      "normalized_document_sha256": "2E921FCF45352DE709335371E32FF41B19D7111C2BD6011147D4A7943D9842BA",
+      "normalized_sha256_encoding": "UTF-8 bytes; uppercase hexadecimal",
+      "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b"
+    },
+    {
+      "schema_version": "uga.rag-source-document/v1",
+      "document_id": "dark-souls-combat",
+      "source_path": "data/knowledge/dark-souls/combat.md",
+      "source_path_base": "backend working directory (process.cwd())",
+      "source_file_size_bytes": 1286,
+      "source_file_sha256": "9793783EC99AE646EC7EA97A9A18254397C259E2E4C35FB8AECC954412FFEBED",
+      "game_slug": "dark-souls",
+      "category": "combat",
+      "extracted_title": "Dark Souls Combat",
+      "source_type": "file",
+      "expected_chunk_ids": [
+        "dark-souls-combat-chunk-0"
+      ],
+      "chunk_count": 1,
+      "normalized_document_word_count": 199,
+      "normalized_document_sha256": "0EFBCDB88A2F925A4CE7CB29467490D25E7EFA73DF403DEA0B3FE496A932CA06",
+      "normalized_sha256_encoding": "UTF-8 bytes; uppercase hexadecimal",
+      "corpus_snapshot_id": "uga-local-knowledge-9a4da07aea716f7b"
+    }
+  ]
+}

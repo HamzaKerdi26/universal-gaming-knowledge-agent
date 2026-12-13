@@ -1,6 +1,7 @@
 import { ragService } from "../../services/rag.service";
 import { SearchResultItem } from "../../rag/search/types";
 import { logger } from "../../utils/logger";
+import { withStageTiming } from "../../utils/stageTiming";
 import { AgentInput, Capability, CapabilityResult } from "../types";
 
 // The agent's first capability: gaming-knowledge retrieval via the
@@ -19,7 +20,9 @@ export const ragCapability: Capability = {
 
   async execute(input: AgentInput): Promise<CapabilityResult> {
     try {
-      const results = await ragService.search({ query: input.message });
+      const results = input.signal
+        ? await ragService.search({ query: input.message }, input.signal)
+        : await ragService.search({ query: input.message });
 
       logger.info("RAG capability executed", {
         resultsCount: results.length,
@@ -27,10 +30,15 @@ export const ragCapability: Capability = {
         games: [...new Set(results.map((r) => r.gameSlug))],
       });
 
+      const context = await withStageTiming("context_construction", () =>
+        buildRagContext(results)
+      );
+
       return {
         capability: "rag-search",
         succeeded: true,
-        context: buildRagContext(results),
+        context,
+        sources: results,
       };
     } catch (err) {
       // Never throw out of a capability — a failed capability is a

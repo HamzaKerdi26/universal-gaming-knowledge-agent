@@ -35,7 +35,11 @@ export const mcpRegistry = {
   // invalid input, or the tool's execute() rejecting) — always returns a
   // controlled McpToolResult, matching the same "never throw, return a
   // controlled result" convention agent/capabilities already use for RAG.
-  async execute(name: string, rawInput: unknown): Promise<McpToolResult> {
+  async execute(
+    name: string,
+    rawInput: unknown,
+    signal?: AbortSignal
+  ): Promise<McpToolResult> {
     const tool = tools.get(name);
     if (!tool) {
       return { success: false, error: `Unknown MCP tool: "${name}"` };
@@ -50,7 +54,12 @@ export const mcpRegistry = {
     }
 
     try {
-      return await tool.execute(parsed.data);
+      if (signal?.aborted) {
+        throw signal.reason ?? new Error("Request aborted");
+      }
+      return signal
+        ? await tool.execute(parsed.data, signal)
+        : await tool.execute(parsed.data);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       logger.error("MCP tool execution failed", { tool: name, message });

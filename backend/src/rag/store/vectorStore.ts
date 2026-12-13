@@ -59,8 +59,9 @@ export const vectorStore = {
 
   async search(
     queryVector: number[],
-    options: VectorSearchOptions = {}
+    options: VectorSearchOptions = {},
+    signal?: AbortSignal
   ): Promise<VectorSearchMatch[]> {
-    return qdrantService.searchPoints(queryVector, options);
+    return qdrantService.searchPoints(queryVector, options, signal);
   },
 };
